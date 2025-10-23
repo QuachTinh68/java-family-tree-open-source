@@ -1,0 +1,330 @@
+/* Family Tree Page Styles */
+
+/* Dashboard Menu Styles - Load Early to Prevent FOUC */
+.nk-sidebar.is-dark .nk-menu-link {
+    background: transparent !important;
+    color: #b8c5d1 !important;
+    border-left: 3px solid transparent !important;
+}
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-link.active {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.25) 0%, rgba(46, 139, 87, 0.18) 100%) !important;
+    color: #ffffff !important;
+    border-left: 4px solid #2E8B57 !important;
+}
+
+/* Custom Green Theme for Family Tree Page */
+.family-tree-theme {
+    --primary-green: #2E8B57;
+    --primary-green-light: #3CB371;
+    --primary-green-dark: #228B22;
+    --green-gradient: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+    --green-shadow: 0 4px 15px rgba(46, 139, 87, 0.2);
+    --green-hover: rgba(46, 139, 87, 0.1);
+    --green-light-bg: rgba(46, 139, 87, 0.05);
+    --green-border: rgba(46, 139, 87, 0.2);
+}
+
+/* Page Title Styling */
+.family-tree-theme .page-title {
+    background: var(--green-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 0;
+}
+
+/* Card Header Enhancement */
+.family-tree-theme .card-header-green {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.05) 0%, rgba(60, 179, 113, 0.05) 100%);
+    border-left: 4px solid var(--primary-green);
+    border-radius: 8px 8px 0 0;
+    padding: 1.5rem;
+}
+
+/* Form Styling */
+.family-tree-theme .form-control-green:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+.family-tree-theme .form-label-green {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+}
+
+.family-tree-theme .form-select-green:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+/* Button Styling */
+.family-tree-theme .btn-primary-green {
+    background: var(--green-gradient);
+    border: none;
+    color: white;
+    box-shadow: var(--green-shadow);
+    transition: all 0.3s ease;
+}
+
+.family-tree-theme .btn-primary-green:hover {
+    background: linear-gradient(135deg, #228B22 0%, #2E8B57 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 139, 87, 0.3);
+}
+
+.family-tree-theme .btn-outline-green {
+    border: 2px solid var(--primary-green);
+    color: var(--primary-green);
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.family-tree-theme .btn-outline-green:hover {
+    background: var(--primary-green);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Card Enhancement */
+.family-tree-theme .card-enhanced {
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(46, 139, 87, 0.1);
+    transition: all 0.3s ease;
+}
+
+.family-tree-theme .card-enhanced:hover {
+    box-shadow: 0 4px 20px rgba(46, 139, 87, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Form Group Enhancement */
+.family-tree-theme .form-group-enhanced {
+    margin-bottom: 1.5rem;
+}
+
+.family-tree-theme .form-group-enhanced .form-label {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.family-tree-theme .form-group-enhanced .form-control,
+.family-tree-theme .form-group-enhanced .form-select {
+    border: 1px solid var(--green-border);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.family-tree-theme .form-group-enhanced .form-control:focus,
+.family-tree-theme .form-group-enhanced .form-select:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+/* Family Tree Container */
+.family-tree-theme .tree-container {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.02) 0%, rgba(60, 179, 113, 0.02) 100%);
+    border-radius: 8px;
+    padding: 1rem;
+    min-height: 500px;
+}
+
+/* Tree Filter Section */
+.family-tree-theme .tree-filter-section {
+    background: var(--green-light-bg);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--green-border);
+}
+
+/* Add Tree Section */
+.family-tree-theme .add-tree-section {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.08) 0%, rgba(60, 179, 113, 0.08) 100%);
+    border: 2px dashed var(--primary-green);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.family-tree-theme .add-tree-section .form-label {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+}
+
+.family-tree-theme .add-tree-section .form-control {
+    border: 1px solid var(--primary-green);
+    border-radius: 6px;
+}
+
+.family-tree-theme .add-tree-section .form-control:focus {
+    border-color: var(--primary-green-dark);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+/* Family Tree Specific Styles */
+.family-tree-theme #tree {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.01) 0%, rgba(60, 179, 113, 0.01) 100%);
+    border-radius: 8px;
+    min-height: 500px;
+}
+
+/* Custom Family Tree Node Colors */
+.family-tree-theme .family-tree-node {
+    transition: all 0.3s ease;
+}
+
+.family-tree-theme .family-tree-node:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 4px 8px rgba(46, 139, 87, 0.3));
+}
+
+/* Blurred and Selected States */
+.family-tree-theme .blurred rect, 
+.family-tree-theme .blurred image, 
+.family-tree-theme .blurred text, 
+.family-tree-theme .blurred use {
+    filter: blur(5px);
+}
+
+.family-tree-theme .selected rect {
+    fill: var(--primary-green) !important;
+    stroke: var(--primary-green-dark) !important;
+    stroke-width: 3px !important;
+}
+
+/* Loading and Animation */
+@keyframes greenPulse {
+    0% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(46, 139, 87, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0); }
+}
+
+.family-tree-theme .btn-primary-green:active {
+    animation: greenPulse 0.6s;
+}
+
+/* Tree Controls Enhancement */
+.family-tree-theme .tree-controls {
+    background: var(--green-light-bg);
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.family-tree-theme .tree-controls .btn {
+    margin: 0.25rem;
+    transition: all 0.3s ease;
+}
+
+.family-tree-theme .tree-controls .btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Status Indicators */
+.family-tree-theme .status-active {
+    color: var(--primary-green);
+    font-weight: 600;
+}
+
+.family-tree-theme .status-inactive {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .family-tree-theme .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .family-tree-theme .card-header-green {
+        padding: 1rem;
+    }
+    
+    .family-tree-theme .form-group-enhanced {
+        margin-bottom: 1rem;
+    }
+    
+    .family-tree-theme .tree-container {
+        padding: 0.5rem;
+        min-height: 400px;
+    }
+    
+    .family-tree-theme .tree-filter-section {
+        padding: 1rem;
+    }
+}
+
+/* Dark Mode Support for Family Tree */
+.family-tree-theme .family-tree-dark {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.1) 0%, rgba(60, 179, 113, 0.1) 100%);
+}
+
+/* Export Menu Styling */
+.family-tree-theme .family-tree-menu {
+    background: var(--green-gradient);
+    border-radius: 6px;
+    box-shadow: var(--green-shadow);
+}
+
+.family-tree-theme .family-tree-menu .menu-item {
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.family-tree-theme .family-tree-menu .menu-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Node Menu Styling */
+.family-tree-theme .node-menu {
+    background: white;
+    border: 1px solid var(--green-border);
+    border-radius: 6px;
+    box-shadow: var(--green-shadow);
+}
+
+.family-tree-theme .node-menu .menu-item {
+    color: var(--primary-green-dark);
+    transition: all 0.3s ease;
+}
+
+.family-tree-theme .node-menu .menu-item:hover {
+    background: var(--green-hover);
+    color: var(--primary-green-dark);
+}
+
+/* Edit Form Styling */
+.family-tree-theme .edit-form {
+    background: white;
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+    box-shadow: var(--green-shadow);
+}
+
+.family-tree-theme .edit-form .form-label {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+}
+
+.family-tree-theme .edit-form .form-control:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+.family-tree-theme .edit-form .btn-primary {
+    background: var(--green-gradient);
+    border: none;
+    color: white;
+}
+
+.family-tree-theme .edit-form .btn-primary:hover {
+    background: linear-gradient(135deg, #228B22 0%, #2E8B57 100%);
+}

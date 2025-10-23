@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="vn" xmlns:th="http://www.thymeleaf.org">
+<!-- Main Head -->
+<head th:replace="fragments :: client_head(${pageTitle}, 'none')">
+    <!-- Registration page specific CSS -->
+    <link th:href="@{/css/register.css}" rel="stylesheet" type="text/css">
+    <link th:href="@{/css/register.css?v=1.0}" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<!-- Inline CSS for guaranteed loading -->
+	<style>
+        /* Complete inline CSS for register page - Modern Green Nature Theme */
+        
+        /* Global styles */
+        body {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            min-height: 100vh !important;
+            position: relative !important;
+        }
+        
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="leaves" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 2 L8 8 L12 8 Z" fill="rgba(255,255,255,0.1)"/><path d="M2 10 L8 8 L8 12 Z" fill="rgba(255,255,255,0.1)"/><path d="M18 10 L12 8 L12 12 Z" fill="rgba(255,255,255,0.1)"/><path d="M10 18 L8 12 L12 12 Z" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23leaves)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        /* Header section */
+        #subheader {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+            position: relative !important;
+            overflow: hidden !important;
+        }
+        
+        #subheader::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="nature" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="25" cy="25" r="1.5" fill="rgba(255,255,255,0.08)"/><path d="M5 5 L10 10 L15 5" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" fill="none"/></pattern></defs><rect width="100" height="100" fill="url(%23nature)"/></svg>');
+            opacity: 0.4;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.6; }
+        }
+        
+        #subheader .center-y h1 {
+            color: #ffffff !important;
+            font-size: 2.5rem !important;
+            font-weight: 700 !important;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+            margin-bottom: 1rem !important;
+        }
+        
+        /* Main content section */
+        section[aria-label="section"] {
+            background: transparent !important;
+            padding: 4rem 0 !important;
+        }
+        
+        /* Card container */
+        .card {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            border-radius: 24px !important;
+            box-shadow: 0 20px 40px rgba(17, 153, 142, 0.15) !important;
+            position: relative !important;
+            overflow: hidden !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 25px 50px rgba(17, 153, 142, 0.2) !important;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%) !important;
+        }
+        
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(17, 153, 142, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.1; }
+            50% { transform: scale(1.1); opacity: 0.2; }
+        }
+        
+        /* Card inner */
+        .card-inner {
+            padding: 3rem !important;
+            position: relative !important;
+        }
+        
+        /* Block head */
+        .nk-block-head {
+            text-align: center !important;
+            margin-bottom: 2rem !important;
+        }
+        
+        .nk-block-title {
+            color: #2c3e50 !important;
+            font-size: 2rem !important;
+            font-weight: 700 !important;
+            margin-bottom: 0.5rem !important;
+            position: relative !important;
+        }
+        
+        .nk-block-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%) !important;
+            border-radius: 2px;
+            animation: grow 2s ease-in-out infinite;
+        }
+        
+        @keyframes grow {
+            0%, 100% { width: 60px; }
+            50% { width: 80px; }
+        }
+        
+        .nk-block-des p {
+            color: #7f8c8d !important;
+            font-size: 1.1rem !important;
+            margin: 0 !important;
+        }
+        
+        /* Form styles */
+        .form-group {
+            margin-bottom: 1.5rem !important;
+            position: relative !important;
+        }
+        
+        .form-label {
+            color: #2c3e50 !important;
+            font-weight: 600 !important;
+            font-size: 0.95rem !important;
+            margin-bottom: 0.5rem !important;
+            display: block !important;
+        }
+        
+        .form-control-wrap {
+            position: relative !important;
+        }
+        
+        .form-control {
+            border: 2px solid #e1e8ed !important;
+            border-radius: 12px !important;
+            padding: 0.875rem 1rem !important;
+            font-size: 1rem !important;
+            transition: all 0.3s ease !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+            width: 100% !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+        }
+        
+        .form-control:focus {
+            border-color: #11998e !important;
+            box-shadow: 0 0 0 0.2rem rgba(17, 153, 142, 0.25) !important;
+            background: #ffffff !important;
+            outline: none !important;
+            transform: scale(1.02) !important;
+        }
+        
+        .form-control::placeholder {
+            color: #95a5a6 !important;
+            font-style: italic !important;
+        }
+        
+        /* Password toggle icon */
+        .form-icon {
+            position: absolute !important;
+            right: 15px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            color: #11998e !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            z-index: 10 !important;
+        }
+        
+        .form-icon:hover {
+            color: #38ef7d !important;
+            transform: translateY(-50%) scale(1.1) !important;
+        }
+        
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+            border: none !important;
+            border-radius: 12px !important;
+            padding: 0.875rem 2rem !important;
+            font-size: 1.1rem !important;
+            font-weight: 600 !important;
+            color: white !important;
+            width: 100% !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3) !important;
+            position: relative !important;
+            overflow: hidden !important;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.4) !important;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0) !important;
+        }
+        
+        /* Validation messages */
+        .text-danger {
+            color: #e74c3c !important;
+            font-size: 0.85rem !important;
+            font-weight: 500 !important;
+            margin-top: 0.25rem !important;
+            display: block !important;
+        }
+        
+        .text-success {
+            color: #11998e !important;
+            font-size: 0.85rem !important;
+            font-weight: 500 !important;
+            margin-top: 0.25rem !important;
+            display: block !important;
+            animation: successPulse 0.5s ease-in-out !important;
+        }
+        
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .text-muted {
+            color: #95a5a6 !important;
+            font-size: 0.8rem !important;
+        }
+        
+        /* Form note */
+        .form-note-s2 {
+            text-align: center !important;
+            margin-top: 2rem !important;
+            padding-top: 1.5rem !important;
+            border-top: 1px solid #ecf0f1 !important;
+        }
+        
+        .form-note-s2 a {
+            color: #11998e !important;
+            text-decoration: none !important;
+            font-weight: 600 !important;
+            transition: all 0.3s ease !important;
+            position: relative !important;
+        }
+        
+        .form-note-s2 a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%) !important;
+            transition: width 0.3s ease !important;
+        }
+        
+        .form-note-s2 a:hover {
+            color: #38ef7d !important;
+            transform: translateY(-1px) !important;
+        }
+        
+        .form-note-s2 a:hover::after {
+            width: 100% !important;
+        }
+        
+        /* Floating elements */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .leaf {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.6;
+            animation: leafFloat 8s ease-in-out infinite;
+        }
+        
+        .leaf-1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .leaf-2 {
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .leaf-3 {
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes leafFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+                opacity: 0.6;
+            }
+            25% { 
+                transform: translateY(-10px) rotate(5deg); 
+                opacity: 0.8;
+            }
+            50% { 
+                transform: translateY(-20px) rotate(-3deg); 
+                opacity: 0.4;
+            }
+            75% { 
+                transform: translateY(-15px) rotate(2deg); 
+                opacity: 0.7;
+            }
+        }
+        
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        /* Focus animations */
+        .form-control-wrap.focused {
+            transform: scale(1.02);
+            transition: transform 0.3s ease;
+        }
+        
+        .form-control-wrap.focused .form-control {
+            border-color: #11998e !important;
+            box-shadow: 0 0 0 0.2rem rgba(17, 153, 142, 0.25) !important;
+        }
+        
+        /* Loading spinner animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .ni-spin {
+            animation: spin 1s linear infinite;
+        }
+        
+        /* Page animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card {
+            animation: fadeInUp 0.8s ease-out !important;
+        }
+        
+        .form-group {
+            animation: fadeInUp 0.6s ease-out !important;
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .card-inner {
+                padding: 2rem !important;
+            }
+            
+            .card-inner-lg {
+                width: 90% !important;
+            }
+            
+            .nk-block-title {
+                font-size: 1.5rem !important;
+            }
+            
+            #subheader .center-y h1 {
+                font-size: 2rem !important;
+            }
+
+            .leaf {
+                font-size: 1.2rem !important;
+            }
+
+            .floating-elements {
+                display: none !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card-inner {
+                padding: 1.5rem !important;
+            }
+            
+            .card-inner-lg {
+                width: 95% !important;
+            }
+            
+            .nk-block-title {
+                font-size: 1.3rem !important;
+            }
+            
+            .form-control {
+                padding: 0.75rem 0.875rem !important;
+            }
+            
+            .btn-primary {
+                padding: 0.75rem 1.5rem !important;
+                font-size: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important; font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important; min-height: 100vh !important;">
+	<div id="wrapper">
+		<!-- page preloader begin -->
+		<div id="de-loader"></div>
+		<!-- page preloader close -->
+		<!-- header begin -->
+		<header th:replace="common/headerLD :: headerLD"></header>
+		<!-- header close -->
+		<!-- content begin -->
+		<div class="no-bottom no-top" id="content">
+			<div id="top"></div>
+			<!-- section begin -->
+			<section id="subheader" class="jarallax">
+				<img src="/client/images/background/subheader.jpg"
+					class="jarallax-img" alt="">
+				<div class="center-y relative text-center">
+					<div class="container">
+						<div class="row">
+							<div class="col-md-12 text-center">
+								<h1>Đăng kí tài khoản</h1>
+							</div>
+							<div class="clearfix"></div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!-- section close -->
+			<section aria-label="section">
+				<div class="container">
+					<div class="row g-custom-x">
+						<div class="card card-bordered" style="display: flex; justify-content: center; align-items: center; padding: 80px 0; background: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important; border-radius: 24px !important; box-shadow: 0 20px 40px rgba(17, 153, 142, 0.15) !important; transition: all 0.3s ease !important;">
+							<!-- Floating elements for visual appeal -->
+							<div class="floating-elements">
+								<div class="leaf leaf-1">🍃</div>
+								<div class="leaf leaf-2">🌿</div>
+								<div class="leaf leaf-3">🍀</div>
+							</div>
+							<div class="card-inner card-inner-lg" style="width: 60%; max-width: 500px;">
+								<div class="nk-block-head">
+									<div class="nk-block-head-content">
+										<h4 class="nk-block-title">Đăng kí tài khoản</h4>
+										<div class="nk-block-des">
+											<p>Sử dụng miễn phí hoàn toàn hệ thống gia phả của bạn</p>
+										</div>
+									</div>
+								</div>
+								<form th:action="@{/api/create_user}" method="post"
+									th:object="${user}" onsubmit="return checkUnique(this);">
+									<div class="form-group">
+										<label class="form-label" for="name">
+											<i class="ni ni-user" style="margin-right: 8px; color: #11998e;"></i>Họ tên
+										</label>
+										<div class="form-control-wrap">
+											<input type="text" class="form-control form-control-lg"
+												th:field="*{name}" placeholder="Nhập tên của bạn" required>
+										</div>
+									</div>
+									<div class="form-group">
+										<label class="form-label" for="userName">
+											<i class="ni ni-setting" style="margin-right: 8px; color: #11998e;"></i>Tài khoản
+											đăng nhập <span class="text-muted ff-italic fs-11px">(Không
+												chứa khoảng trắng, kí tự đặc biệt)</span>
+										<span id="checkU" class="text-danger fs-10px"></span>
+										</label>
+										<div class="form-control-wrap">
+											<input type="text" class="form-control form-control-lg"
+												th:field="*{userName}" placeholder="Nhập tên đăng nhập"
+												oninput="checkUserName(this)" required>
+										</div>
+									</div>
+									<div class="form-group">
+										<label class="form-label" for="email">
+											<i class="ni ni-mail" style="margin-right: 8px; color: #11998e;"></i>Email
+											<span id="checkE" class="text-danger fs-10px"></span>
+										</label>
+										<div class="form-control-wrap">
+											<input type="email" class="form-control form-control-lg"
+												th:field="*{email}" placeholder="Email của bạn"
+												oninput="checkEmail(this)" required>
+										</div>
+									</div>
+									<div class="form-group">
+										<label class="form-label" for="password">
+											<i class="ni ni-lock" style="margin-right: 8px; color: #11998e;"></i>Mật khẩu
+										</label>
+										<div class="form-control-wrap">
+											<a href="#"
+												class="form-icon form-icon-right passcode-switch lg"
+												data-target="password"> <em
+												class="passcode-icon icon-show icon ni ni-eye"></em> <em
+												class="passcode-icon icon-hide icon ni ni-eye-off"></em>
+											</a> <input type="password" class="form-control form-control-lg"
+												th:field="*{password}" placeholder="Nhập mật khẩu" required>
+										</div>
+									</div>
+									<div class="form-group mt-3">
+										<button class="btn btn-lg btn-primary btn-block" type="submit" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important; border: none !important; border-radius: 12px !important; color: white !important; transition: all 0.3s ease !important; box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3) !important;">
+											<i class="ni ni-check-circle" style="margin-right: 8px;"></i>Đăng kí
+										</button>
+									</div>
+								</form>
+								<div class="form-note-s2 text-center pt-4">
+									Bạn đã có tài khoản 
+									<a th:href="@{/login}"><strong>Đăng nhập</strong></a> |
+									<a th:href="@{/api/forgot_password}"><strong>Quên mật khẩu</strong></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+		<!-- content close -->
+		<a href="#" id="back-to-top"></a>
+		<!-- footer begin -->
+		<footer th:replace="common/footerLD :: footerLD"></footer>
+		<!-- footer close -->
+
+	</div>
+	<!-- JavaScript -->
+	<script th:src="@{/client/js/plugins.js}"></script>
+	<script th:src="@{/client/js/designesia.js}"></script>
+	
+	<!-- Force CSS loading with JavaScript -->
+	<script>
+		// Force apply styles immediately
+		document.addEventListener('DOMContentLoaded', function() {
+			// Apply critical styles immediately
+			const criticalStyles = `
+				body { 
+					background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important; 
+					font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+					min-height: 100vh !important;
+				}
+				.card { 
+					background: rgba(255, 255, 255, 0.95) !important;
+					backdrop-filter: blur(20px) !important;
+					-webkit-backdrop-filter: blur(20px) !important;
+					border-radius: 24px !important;
+					box-shadow: 0 20px 40px rgba(17, 153, 142, 0.15) !important;
+					transition: all 0.3s ease !important;
+				}
+				.btn-primary { 
+					background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+					border: none !important;
+					border-radius: 12px !important;
+					color: white !important;
+					transition: all 0.3s ease !important;
+				}
+				.form-control:focus { 
+					border-color: #11998e !important;
+					box-shadow: 0 0 0 0.2rem rgba(17, 153, 142, 0.25) !important;
+					transform: scale(1.02) !important;
+				}
+				.nk-block-title { 
+					color: #2c3e50 !important; 
+					font-size: 2rem !important; 
+					font-weight: 700 !important; 
+				}
+				.form-label { 
+					color: #2c3e50 !important; 
+					font-weight: 600 !important; 
+				}
+			`;
+			
+			// Create and inject styles
+			const styleSheet = document.createElement('style');
+			styleSheet.type = 'text/css';
+			styleSheet.innerText = criticalStyles;
+			document.head.appendChild(styleSheet);
+			
+			// Add hover effects
+			const cards = document.querySelectorAll('.card');
+			cards.forEach(card => {
+				card.addEventListener('mouseenter', function() {
+					this.style.transform = 'translateY(-5px)';
+					this.style.boxShadow = '0 25px 50px rgba(17, 153, 142, 0.2)';
+				});
+				card.addEventListener('mouseleave', function() {
+					this.style.transform = 'translateY(0)';
+					this.style.boxShadow = '0 20px 40px rgba(17, 153, 142, 0.15)';
+				});
+			});
+			
+			// Add button hover effects
+			const buttons = document.querySelectorAll('.btn-primary');
+			buttons.forEach(button => {
+				button.addEventListener('mouseenter', function() {
+					this.style.transform = 'translateY(-2px)';
+					this.style.boxShadow = '0 6px 20px rgba(17, 153, 142, 0.4)';
+				});
+				button.addEventListener('mouseleave', function() {
+					this.style.transform = 'translateY(0)';
+					this.style.boxShadow = '0 4px 15px rgba(17, 153, 142, 0.3)';
+				});
+			});
+		});
+	</script>
+	
+	<script type="text/javascript">
+		
+		var isUserNameValid = false;
+		var isEmailValid = false;
+		
+		var timeoutU;
+		var timeoutE;
+
+		// Add loading animation to button
+		function showLoading(button) {
+			const originalText = button.innerHTML;
+			button.innerHTML = '<i class="ni ni-spinner ni-spin" style="margin-right: 8px;"></i>Đang xử lý...';
+			button.disabled = true;
+			
+			// Re-enable after 3 seconds (adjust as needed)
+			setTimeout(() => {
+				button.innerHTML = originalText;
+				button.disabled = false;
+			}, 3000);
+		}
+
+		// Add ripple effect to button
+		function addRippleEffect(event) {
+			const button = event.currentTarget;
+			const ripple = document.createElement('span');
+			const rect = button.getBoundingClientRect();
+			const size = Math.max(rect.width, rect.height);
+			const x = event.clientX - rect.left - size / 2;
+			const y = event.clientY - rect.top - size / 2;
+			
+			ripple.style.width = ripple.style.height = size + 'px';
+			ripple.style.left = x + 'px';
+			ripple.style.top = y + 'px';
+			ripple.classList.add('ripple');
+			
+			button.appendChild(ripple);
+			
+			setTimeout(() => {
+				ripple.remove();
+			}, 600);
+		}
+
+		// Initialize page animations
+		document.addEventListener('DOMContentLoaded', function() {
+			// Add ripple effect to button
+			const submitButton = document.querySelector('.btn-primary');
+			if (submitButton) {
+				submitButton.addEventListener('click', addRippleEffect);
+			}
+
+			// Add focus animations to form inputs
+			const inputs = document.querySelectorAll('.form-control');
+			inputs.forEach(input => {
+				input.addEventListener('focus', function() {
+					this.parentElement.classList.add('focused');
+				});
+				
+				input.addEventListener('blur', function() {
+					if (!this.value) {
+						this.parentElement.classList.remove('focused');
+					}
+				});
+			});
+		});
+
+		function checkUserName(input) {
+		    clearTimeout(timeoutU);
+
+		    timeoutU = setTimeout(function() {
+		        url = "[[@{/api/check_user}]]";
+		        userName = $("#userName").val();
+		        csrfValue = $("input[name='_csrf']").val();
+		        params = {
+		            user : userName,
+		            _csrf : csrfValue
+		        };
+
+		        $.post(url, params, function(response) {
+		        	var checkUElement = $("#checkU");
+		            if (response == "OK") {
+		            	checkUElement.text('Tên đăng nhập hợp lệ').removeClass('text-danger').addClass('text-success');
+		            	isUserNameValid = true;
+		            } else if (response == "Duplicated") {
+		            	checkUElement.text('Tên đăng nhập đã tồn tại').removeClass('text-success').addClass('text-danger');
+		            	isUserNameValid = false;
+		            } else {
+		            	Swal.fire('Cảnh báo', 'Đã xảy ra lỗi', 'warning');
+		            	isUserNameValid = false;
+					}
+
+		        }).fail(function() {
+		            Swal.fire('Cảnh báo', 'Đã xảy ra lỗi', 'warning');
+		            isUserNameValid = false;
+		        });
+		    }, 500);
+		}
+
+		function checkEmail(input) {
+		    clearTimeout(timeoutE); 
+
+		    timeoutE = setTimeout(function() {
+		        url = "[[@{/api/check_email}]]";
+		        userEmail = $("#email").val();
+		        csrfValue = $("input[name='_csrf']").val();
+		        params = {
+		            email : userEmail,
+		            _csrf : csrfValue
+		        };
+
+		        $.post(url, params, function(response) {
+		        	var checkEElement = $("#checkE");
+		            if (response == "OK") {
+		            	checkEElement.text('Email hợp lệ').removeClass('text-danger').addClass('text-success');
+		            	isEmailValid = true;
+		            } else if (response == "Duplicated") {
+		            	checkEElement.text('Email đã tồn tại').removeClass('text-success').addClass('text-danger');
+		            	isEmailValid = false;
+		            } else {
+		            	Swal.fire('Cảnh báo', 'Đã xảy ra lỗi', 'warning');
+		            	isEmailValid = false;
+					}
+
+		        }).fail(function() {
+		            Swal.fire('Cảnh báo', 'Đã xảy ra lỗi', 'warning');
+		            isEmailValid = false;
+		        });
+		    }, 500);
+		}
+		
+		
+		function checkUnique(form) {
+			checkUserName($("#userName"));
+			checkEmail($("#email"));
+
+			if (isUserNameValid && isEmailValid) {
+				// Show loading animation
+				const button = form.querySelector('.btn-primary');
+				showLoading(button);
+			}
+
+			return isUserNameValid && isEmailValid;
+		}
+	</script>
+</body>
+
+</html>

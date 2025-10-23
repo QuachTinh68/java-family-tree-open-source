@@ -1,0 +1,66 @@
+/* Custom CSS để thay đổi màu menu thành xanh lá cây */
+:root {
+  --primary-color: #4CAF50; 
+  --primary-color-rgb: 76, 175, 80; 
+  --secondary-color: #8BC34A; 
+  --secondary-color-rgb: 139, 195, 74; 
+}
+
+/* Thay đổi màu nền sidebar */
+.nk-sidebar {
+  background: var(--primary-color) !important;
+  border-right-color: var(--secondary-color) !important;
+}
+
+/* Thay đổi màu nền sidebar khi hover */
+.nk-sidebar:hover {
+  background: var(--primary-color) !important;
+}
+
+/* Thay đổi màu menu links */
+.nk-menu-link {
+  color: #fff !important;
+}
+
+.nk-menu-link:hover, 
+.active > .nk-menu-link {
+  color: var(--secondary-color) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Thay đổi màu menu headings */
+.nk-menu-heading .overline-title {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Thay đổi màu sidebar footer */
+.nk-sidebar-footer {
+  background-color: var(--secondary-color) !important;
+  border-top-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Thay đổi màu sidebar head */
+.nk-sidebar-head {
+  border-bottom-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Thay đổi màu menu sub items */
+.nk-menu-sub .nk-menu-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.nk-menu-sub .nk-menu-link:hover {
+  color: var(--secondary-color) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Thay đổi màu active menu item */
+.nk-menu-item.active > .nk-menu-link {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: var(--secondary-color) !important;
+}
+
+/* Thay đổi màu border cho menu sub */
+.nk-menu-sub {
+  border-left-color: rgba(255, 255, 255, 0.3) !important;
+}

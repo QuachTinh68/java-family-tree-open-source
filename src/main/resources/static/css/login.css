@@ -1,0 +1,366 @@
+/* Login Page Specific CSS - Scoped to prevent affecting other pages */
+
+/* Only apply these styles when body has the specific login page classes */
+body.nk-body.bg-white.npc-general.pg-auth {
+    background: linear-gradient(135deg, #2E8B57 0%, #3CB371 50%, #20B2AA 100%) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+}
+
+/* Login page specific container */
+body.nk-body.bg-white.npc-general.pg-auth .login-container {
+    background: linear-gradient(135deg, #2E8B57 0%, #3CB371 50%, #20B2AA 100%) !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100vh !important;
+    width: 100vw !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.1;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .login-card {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+    padding: 3rem !important;
+    width: 100% !important;
+    max-width: 450px !important;
+    position: relative !important;
+    z-index: 1 !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    animation: fadeInScale 0.8s ease-out;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .logo {
+    margin-bottom: 1rem;
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .logo-img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(46, 139, 87, 0.3));
+    transition: transform 0.3s ease;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .logo-img:hover {
+    transform: scale(1.05);
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .logo-text {
+    text-align: center;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .logo-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2E8B57;
+    margin: 0 0 0.25rem 0;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .logo-subtitle {
+    font-size: 0.9rem;
+    color: #3CB371;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .login-title {
+    color: #2E8B57 !important;
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.5rem !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .login-subtitle {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 0;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .form-group {
+    margin-bottom: 1.5rem;
+    animation: slideInUp 0.6s ease-out;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .form-group:nth-child(1) { animation-delay: 0.1s; }
+body.nk-body.bg-white.npc-general.pg-auth .form-group:nth-child(2) { animation-delay: 0.2s; }
+body.nk-body.bg-white.npc-general.pg-auth .form-group:nth-child(3) { animation-delay: 0.3s; }
+body.nk-body.bg-white.npc-general.pg-auth .form-group:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .form-label {
+    color: #2E8B57;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .form-control {
+    border: 2px solid #e0e0e0 !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 1rem !important;
+    transition: all 0.3s ease !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .form-control:focus {
+    border-color: #2E8B57 !important;
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25) !important;
+    background: white !important;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .form-control::placeholder {
+    color: #999;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .btn-login {
+    background: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 0.875rem 2rem !important;
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    color: white !important;
+    width: auto !important;
+    min-width: 200px !important;
+    max-width: 300px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(46, 139, 87, 0.3) !important;
+    display: block !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 139, 87, 0.4);
+    background: linear-gradient(135deg, #228B22 0%, #2E8B57 100%);
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .btn-login:active {
+    transform: translateY(0);
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .custom-switch .custom-control-input:checked ~ .custom-control-label::before {
+    background-color: #2E8B57;
+    border-color: #2E8B57;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .custom-switch .custom-control-input:focus ~ .custom-control-label::before {
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .form-note-s2 {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .form-note-s2 a {
+    color: #2E8B57;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .form-note-s2 a:hover {
+    color: #228B22;
+    text-decoration: underline;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .link-primary {
+    color: #2E8B57 !important;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .link-primary:hover {
+    color: #228B22 !important;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .text-danger {
+    background: rgba(220, 53, 69, 0.1);
+    border: 1px solid rgba(220, 53, 69, 0.2);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    color: #dc3545;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .text-warning {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.2);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    color: #856404;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .form-icon {
+    color: #2E8B57;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .form-icon:hover {
+    color: #228B22;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .nk-auth-footer {
+    text-align: center;
+    margin-top: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .nk-auth-footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Override other page elements only on login page */
+body.nk-body.bg-white.npc-general.pg-auth html {
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .nk-app-root {
+    background: transparent !important;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .nk-main {
+    background: transparent !important;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .nk-wrap {
+    background: transparent !important;
+}
+
+body.nk-body.bg-white.npc-general.pg-auth .nk-content {
+    background: transparent !important;
+}
+
+/* Hide scrollbars completely on login page */
+body.nk-body.bg-white.npc-general.pg-auth * {
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE and Edge */
+}
+
+body.nk-body.bg-white.npc-general.pg-auth *::-webkit-scrollbar {
+    display: none !important; /* Chrome, Safari, Opera */
+}
+
+/* Ensure no overflow on any element on login page */
+body.nk-body.bg-white.npc-general.pg-auth .nk-app-root,
+body.nk-body.bg-white.npc-general.pg-auth .nk-main,
+body.nk-body.bg-white.npc-general.pg-auth .nk-wrap,
+body.nk-body.bg-white.npc-general.pg-auth .nk-content {
+    overflow: hidden !important;
+    height: 100vh !important;
+    width: 100vw !important;
+}
+
+/* Responsive design for login page only */
+@media (max-width: 768px) {
+    body.nk-body.bg-white.npc-general.pg-auth .login-card {
+        margin: 1rem;
+        padding: 2rem;
+    }
+    
+    body.nk-body.bg-white.npc-general.pg-auth .login-title {
+        font-size: 1.5rem;
+    }
+    
+    body.nk-body.bg-white.npc-general.pg-auth .login-container {
+        padding: 10px !important;
+    }
+    
+    body.nk-body.bg-white.npc-general.pg-auth .login-card {
+        padding: 2rem !important;
+        margin: 0 !important;
+    }
+    
+    body.nk-body.bg-white.npc-general.pg-auth .logo-img {
+        width: 100px !important;
+        height: 100px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    body.nk-body.bg-white.npc-general.pg-auth .login-container {
+        padding: 5px !important;
+    }
+    
+    body.nk-body.bg-white.npc-general.pg-auth .login-card {
+        padding: 1.5rem !important;
+    }
+    
+    body.nk-body.bg-white.npc-general.pg-auth .login-title {
+        font-size: 1.5rem !important;
+    }
+}

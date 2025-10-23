@@ -1,0 +1,416 @@
+/* Modern Admin Dashboard Styles - Smooth & Contemporary */
+
+/* Dashboard Menu Styles - Load Early to Prevent FOUC */
+.nk-sidebar.is-dark .nk-menu-link {
+    background: transparent !important;
+    color: #b8c5d1 !important;
+    border-left: 3px solid transparent !important;
+}
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-link.active {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.25) 0%, rgba(46, 139, 87, 0.18) 100%) !important;
+    color: #ffffff !important;
+    border-left: 4px solid #2E8B57 !important;
+}
+
+/* Modern Dashboard Theme */
+.dashboard-modern-theme {
+    --primary-green: #2E8B57;
+    --primary-green-light: #3CB371;
+    --primary-green-dark: #228B22;
+    --green-gradient: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+    --green-shadow: 0 8px 32px rgba(46, 139, 87, 0.15);
+    --green-hover: rgba(46, 139, 87, 0.08);
+    --green-light-bg: rgba(46, 139, 87, 0.03);
+    --green-border: rgba(46, 139, 87, 0.15);
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 40px rgba(0, 0, 0, 0.12);
+    --shadow-card: 0 2px 15px rgba(0, 0, 0, 0.05);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-spring: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Dashboard Container */
+.dashboard-modern-theme .nk-content-body {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.02) 0%, rgba(60, 179, 113, 0.02) 100%);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+/* Modern Cards */
+.dashboard-modern-theme .card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.dashboard-modern-theme .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--green-gradient);
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.dashboard-modern-theme .card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.dashboard-modern-theme .card:hover::before {
+    opacity: 1;
+}
+
+/* Card Inner Styling */
+.dashboard-modern-theme .card-inner {
+    padding: 2rem;
+    position: relative;
+}
+
+/* Card Title Group */
+.dashboard-modern-theme .card-title-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.dashboard-modern-theme .card-title .title {
+    color: #1f2937;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0;
+    position: relative;
+    padding-left: 12px;
+}
+
+.dashboard-modern-theme .card-title .title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 24px;
+    background: var(--green-gradient);
+    border-radius: 2px;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* Card Tools */
+.dashboard-modern-theme .card-tools .card-hint {
+    color: var(--primary-green);
+    font-size: 1.2rem;
+    transition: var(--transition-smooth);
+}
+
+.dashboard-modern-theme .card-tools .card-hint:hover {
+    color: var(--primary-green-dark);
+    transform: scale(1.1);
+}
+
+/* Sale Data Styling */
+.dashboard-modern-theme .nk-sale-data {
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-modern-theme .nk-sale-data .amount {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-green-dark);
+    display: block;
+    margin-bottom: 0.5rem;
+    background: var(--green-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: countUp 1s ease-out;
+}
+
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-modern-theme .nk-sale-data .fs-13px {
+    color: #6b7280;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.dashboard-modern-theme .nk-sale-data .sub-title {
+    color: #9ca3af;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    display: block;
+}
+
+.dashboard-modern-theme .nk-sale-data .change {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+}
+
+.dashboard-modern-theme .nk-sale-data .change.down {
+    color: #ef4444;
+}
+
+.dashboard-modern-theme .nk-sale-data .change.up {
+    color: var(--primary-green);
+}
+
+/* Chart Containers */
+.dashboard-modern-theme .nk-sales-ck {
+    position: relative;
+    height: 120px;
+    margin-top: 1rem;
+}
+
+.dashboard-modern-theme .sales-revenue {
+    height: 150px;
+}
+
+.dashboard-modern-theme .nk-sales-ck canvas {
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+}
+
+.dashboard-modern-theme .nk-sales-ck:hover canvas {
+    transform: scale(1.02);
+}
+
+/* Grid Layout Enhancements */
+.dashboard-modern-theme .row.g-gs {
+    margin: 0 -15px;
+}
+
+.dashboard-modern-theme .row.g-gs > [class*="col-"] {
+    padding: 0 15px;
+    margin-bottom: 2rem;
+}
+
+/* Card Animations */
+.dashboard-modern-theme .card {
+    animation: cardSlideIn 0.6s ease-out;
+}
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-modern-theme .card:nth-child(1) { animation-delay: 0.1s; }
+.dashboard-modern-theme .card:nth-child(2) { animation-delay: 0.2s; }
+.dashboard-modern-theme .card:nth-child(3) { animation-delay: 0.3s; }
+.dashboard-modern-theme .card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Hover Effects for Cards */
+.dashboard-modern-theme .card:hover .card-title .title {
+    color: var(--primary-green-dark);
+}
+
+.dashboard-modern-theme .card:hover .nk-sale-data .amount {
+    transform: scale(1.05);
+}
+
+/* Special Card Styling */
+.dashboard-modern-theme .card:nth-child(1) {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.05) 0%, rgba(60, 179, 113, 0.05) 100%);
+}
+
+.dashboard-modern-theme .card:nth-child(2) {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(147, 197, 253, 0.05) 100%);
+}
+
+.dashboard-modern-theme .card:nth-child(3) {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.05) 0%, rgba(196, 181, 253, 0.05) 100%);
+}
+
+.dashboard-modern-theme .card:nth-child(4) {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(252, 211, 77, 0.05) 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .dashboard-modern-theme .nk-sale-data .amount {
+        font-size: 1.75rem;
+    }
+    
+    .dashboard-modern-theme .card-inner {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-modern-theme .nk-content-body {
+        padding: 1rem 0;
+    }
+    
+    .dashboard-modern-theme .card-inner {
+        padding: 1.25rem;
+    }
+    
+    .dashboard-modern-theme .nk-sale-data .amount {
+        font-size: 1.5rem;
+    }
+    
+    .dashboard-modern-theme .card-title .title {
+        font-size: 1rem;
+    }
+    
+    .dashboard-modern-theme .row.g-gs {
+        margin: 0 -10px;
+    }
+    
+    .dashboard-modern-theme .row.g-gs > [class*="col-"] {
+        padding: 0 10px;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .dashboard-modern-theme .card {
+        border-radius: 16px;
+    }
+    
+    .dashboard-modern-theme .card-inner {
+        padding: 1rem;
+    }
+    
+    .dashboard-modern-theme .nk-sale-data .amount {
+        font-size: 1.25rem;
+    }
+    
+    .dashboard-modern-theme .nk-sales-ck {
+        height: 100px;
+    }
+    
+    .dashboard-modern-theme .sales-revenue {
+        height: 120px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .dashboard-modern-theme {
+        --glass-bg: rgba(17, 24, 39, 0.95);
+        --glass-border: rgba(255, 255, 255, 0.1);
+    }
+    
+    .dashboard-modern-theme .card-title .title {
+        color: #f9fafb;
+    }
+    
+    .dashboard-modern-theme .nk-sale-data .fs-13px {
+        color: #d1d5db;
+    }
+    
+    .dashboard-modern-theme .nk-sale-data .sub-title {
+        color: #9ca3af;
+    }
+}
+
+/* Loading States */
+.dashboard-modern-theme .card.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.dashboard-modern-theme .card.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Accessibility Enhancements */
+.dashboard-modern-theme .card:focus-within {
+    outline: 2px solid var(--primary-green);
+    outline-offset: 2px;
+}
+
+.dashboard-modern-theme .card-hint:focus {
+    outline: 2px solid var(--primary-green);
+    outline-offset: 2px;
+}
+
+/* Smooth Scrolling */
+.dashboard-modern-theme {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+.dashboard-modern-theme ::-webkit-scrollbar {
+    width: 8px;
+}
+
+.dashboard-modern-theme ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.dashboard-modern-theme ::-webkit-scrollbar-thumb {
+    background: var(--green-gradient);
+    border-radius: 4px;
+}
+
+.dashboard-modern-theme ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-green-dark);
+}
+
+/* Performance Optimizations */
+.dashboard-modern-theme .card {
+    will-change: transform;
+}
+
+.dashboard-modern-theme .nk-sale-data .amount {
+    will-change: transform;
+}
+
+/* Print Styles */
+@media print {
+    .dashboard-modern-theme .card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #e5e7eb;
+    }
+    
+    .dashboard-modern-theme .card::before {
+        display: none;
+    }
+}

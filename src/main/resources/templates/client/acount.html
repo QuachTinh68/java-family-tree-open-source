@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vn" xmlns:th="http://www.thymeleaf.org" 
+    xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5"> 
+    
+<head th:replace="fragments :: client_head(${pageTitle}, 'none')">
+</head>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<body>
+    <div id="wrapper">
+        <div id="de-loader"></div>
+        
+        <header th:replace="common/headerLD :: headerLD"></header>
+        
+        <div class="no-bottom no-top" id="content">
+            <div id="top"></div>
+            
+            <section id="subheader" class="jarallax position-relative">
+                <img src="/client/images/background/subheader.jpg" class="jarallax-img" alt="">
+                <div class="center-y relative text-center text-white">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h1 class="display-3 fw-bold">Trung Tâm Tài Khoản</h1>
+                                <p class="lead fw-medium">Quản lý thông tin, đơn hàng và bảo mật của bạn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section aria-label="section" class="py-5">
+                <div class="container">
+                    <div class="row g-4 justify-content-center">
+                        
+                        <div class="col-lg-4 col-xl-3">
+                            <div class="card shadow-lg border-0 rounded-4 p-4 text-center account-nav-card">
+                                <div class="position-relative d-inline-block mx-auto mb-3">
+                                    <img th:src="@{${user.photosImagePath}}" class="rounded-circle img-fluid border border-5 border-white shadow-sm" style="width: 120px; height: 120px; object-fit: cover;" alt="Profile Image">
+                                    <a href="#" data-bs-toggle="modal" data-bs-target="#profile-edit" class="btn btn-sm btn-primary position-absolute bottom-0 end-0 rounded-circle p-2 shadow" style="line-height: 1;">
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </a>
+                                </div>
+                                <h5 class="fw-bold" th:text="${user.name}">Tên người dùng</h5>
+                                <p class="text-muted small mb-4" th:text="${user.email}">email@example.com</p>
+                                
+                                <hr class="my-2">
+                                
+                                <div class="nav flex-column nav-pills account-nav" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                                    <button class="nav-link active" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="true">
+                                        <i class="bi bi-person-circle me-2"></i>Thông tin tài khoản
+                                    </button>
+                                   
+                                    <button class="nav-link" id="v-pills-security-tab" data-bs-toggle="pill" data-bs-target="#v-pills-security" type="button" role="tab" aria-controls="v-pills-security" aria-selected="false">
+                                        <i class="bi bi-shield-lock me-2"></i>Đổi mật khẩu
+                                    </button>
+                                    
+                                    <a class="nav-link text-danger" href="#" id="logoutLink">
+                                        <i class="bi bi-box-arrow-right me-2"></i>Đăng xuất
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-8 col-xl-9">
+                            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                                <div class="card-body p-4 p-md-5">
+                                    <div class="tab-content" id="v-pills-tabContent">
+                                        
+                                        <div class="tab-pane fade show active" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">
+                                            <h3 class="fw-bold mb-4 text-primary"><i class="bi bi-person-lines-fill me-2"></i>Thông tin chi tiết</h3>
+                                            <div class="row g-4">
+                                                <div class="col-md-6">
+                                                    <div class="d-flex align-items-center p-4 bg-light rounded-3 shadow-sm h-100">
+                                                        <i class="bi bi-telephone-fill me-3 text-primary fs-3"></i>
+                                                        <div>
+                                                            <span class="fw-semibold text-dark">Số điện thoại</span><br>
+                                                            <span class="text-muted" th:text="${user.phone ?: 'Chưa cập nhật'}"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="d-flex align-items-center p-4 bg-light rounded-3 shadow-sm h-100">
+                                                        <i class="bi bi-cake2-fill me-3 text-primary fs-3"></i>
+                                                        <div>
+                                                            <span class="fw-semibold text-dark">Ngày sinh</span><br>
+                                                            <span class="text-muted" th:text="${user.birthDay ?: 'Chưa cập nhật'}"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="d-flex align-items-center p-4 bg-light rounded-3 shadow-sm h-100">
+                                                        <i class="bi bi-person-fill me-3 text-primary fs-3"></i>
+                                                        <div>
+                                                            <span class="fw-semibold text-dark">Giới tính</span><br>
+                                                            <span class="text-muted" th:text="${user.genderFomat ?: 'Chưa cập nhật'}"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="d-flex align-items-center p-4 bg-light rounded-3 shadow-sm h-100">
+                                                        <i class="bi bi-geo-alt-fill me-3 text-primary fs-3"></i>
+                                                        <div>
+                                                            <span class="fw-semibold text-dark">Địa chỉ</span><br>
+                                                            <span class="text-muted" th:text="${user.adress ?: 'Chưa cập nhật'}"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="text-end mt-4">
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#profile-edit" class="btn btn-primary btn-lg px-5">
+                                                    <i class="bi bi-pencil-square me-2"></i>Chỉnh sửa
+                                                </a>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="tab-pane fade" id="v-pills-orders" role="tabpanel" aria-labelledby="v-pills-orders-tab">
+                                            <h3 class="fw-bold mb-4 text-primary"><i class="bi bi-box-seam me-2"></i>Lịch sử đơn hàng</h3>
+                                            <div class="text-center p-5 bg-light rounded-3">
+                                                <i class="bi bi-cart-x fs-1 text-muted"></i>
+                                                <p class="mt-3 text-muted">Bạn chưa có đơn hàng nào.</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="tab-pane fade" id="v-pills-security" role="tabpanel" aria-labelledby="v-pills-security-tab">
+                                            <h3 class="fw-bold mb-4 text-primary"><i class="bi bi-shield-lock me-2"></i>Đổi mật khẩu</h3>
+                                            <form th:action="@{/api/change_pass/}" method="post">
+                                                <div class="mb-3">
+                                                    <label class="form-label fw-semibold fs-6">Mật khẩu cũ</label>
+                                                    <input type="password" name="oldPassword" class="form-control form-control-lg rounded-3" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label fw-semibold fs-6">Mật khẩu mới</label>
+                                                    <input type="password" name="newPassword" class="form-control form-control-lg rounded-3" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label fw-semibold fs-6">Xác nhận mật khẩu mới</label>
+                                                    <input type="password" name="confirmPassword" class="form-control form-control-lg rounded-3" required>
+                                                </div>
+                                                <div class="text-end mt-4">
+                                                    <button type="submit" class="btn btn-primary btn-lg px-5">Xác nhận đổi</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <a href="#" id="back-to-top" class="btn btn-secondary rounded-circle shadow"><i class="bi bi-arrow-up"></i></a>
+        
+        <footer th:replace="common/footerLD :: footerLD"></footer>
+        
+        <form th:action="@{/logout}" method="post" th:hidden="true" name="logoutForm">
+            <input type="submit" />
+        </form>
+        
+        <div class="modal fade" role="dialog" id="profile-edit">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content rounded-4 border-0 shadow-lg">
+                    <div class="modal-header bg-gradient-primary text-white border-0 py-4">
+                        <h5 class="modal-title fw-bold fs-4">Cập nhật thông tin</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-5">
+                        <ul class="nav nav-tabs mb-4 border-0">
+                            <li class="nav-item">
+                                <a class="nav-link active fw-semibold fs-5" data-bs-toggle="tab" href="#personal">Thông tin cơ bản</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold fs-5" data-bs-toggle="tab" href="#address">Hình ảnh & Địa chỉ</a>
+                            </li>
+                        </ul>
+                        <form th:action="@{/api/acount}" method="post" enctype="multipart/form-data" th:object="${user}">
+                            <input type="hidden" th:field="*{id}" />
+                            <input type="hidden" th:field="*{userName}" />
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="personal">
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label fw-semibold fs-6">Họ tên</label>
+                                                <input type="text" class="form-control form-control-lg rounded-3" th:field="*{name}" placeholder="Nhập tên">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label fw-semibold fs-6">Email</label>
+                                                <input type="text" class="form-control form-control-lg rounded-3" th:field="*{email}" readonly="readonly" disabled="disabled">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label fw-semibold fs-6">Số điện thoại</label>
+                                                <input type="text" class="form-control form-control-lg rounded-3" th:field="*{phone}" placeholder="Nhập số điện thoại">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label fw-semibold fs-6">Ngày sinh</label>
+                                                <input type="text" class="form-control form-control-lg date rounded-3" th:field="*{birthDay}" placeholder="dd-mm-yyyy">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="form-label fw-semibold fs-6">Giới tính</label>
+                                                <select class="form-select form-control-lg rounded-3 js-select2" th:field="*{gender}">
+                                                    <option value="M" th:selected="(${gender} == 'M')">Nam</option>
+                                                    <option value="F" th:selected="(${gender} == 'F')">Nữ</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="address">
+                                    <div class="row g-4">
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <label class="form-label fw-semibold fs-6">Ảnh đại diện</label>
+                                                <div class="d-flex align-items-center">
+                                                    <img id="thumbnail" alt="Ảnh đại diện" class="img-fluid rounded me-3 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;" th:src="@{${user.photosImagePath}}">
+                                                    <input type="file" id="fileImage" name="fileImage" onchange="checkFileSize(this)" th:required="${user.photosImagePath == null}" accept="image/png, image/jpeg" class="form-control rounded-3">
+                                                </div>
+                                                <input type="hidden" th:field="*{fileName}" />
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <label class="form-label fw-semibold fs-6">Địa chỉ</label>
+                                                <input type="text" class="form-control form-control-lg rounded-3" th:field="*{adress}" placeholder="Nhập địa chỉ">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mt-5">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                                        <i class="bi bi-check-circle me-2"></i>Lưu
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary btn-lg px-5" data-bs-dismiss="modal">
+                                        <i class="bi bi-x-circle me-2"></i>Hủy
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    <script th:src="@{/client/js/plugins.js}"></script>
+    <script th:src="@{/client/js/designesia.js}"></script>
+    <script th:src="@{/js/commom-form.js}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.16/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    
+    <script type="text/javascript">
+        // Biến global
+        moduleURL = "[[@{/api/acount}]]";
+        MAX_FILE_SIZE = 10485760;
+        defaultImageThumbnailSrc = "[[@{/images/default-image.jpg}]]";
+        
+        // Chạy khi tài liệu sẵn sàng
+        $(document).ready(function() {
+            
+            // SỬA LỖI: Thêm xử lý cho link Logout
+            $("#logoutLink").on("click", function(e) {
+                e.preventDefault(); // Ngăn link chạy
+                document.logoutForm.submit(); // Submit form ẩn
+            });
+
+            // Khởi tạo Datepicker
+            $(".date").datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            });
+
+        }); // Kết thúc document ready
+
+        // Xử lý thông báo (SweetAlert)
+        const message = '[[${message}]]';
+        if (message && message.trim() !== '') {
+            Swal.fire({
+                title: 'Thành công',
+                text: message,
+                icon: 'success',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#8ec975'
+            });
+        }
+    </script>
+    
+    <style>
+        :root {
+            --primary-color: #8ec975;
+            --primary-color-rgb: 142, 201, 117;
+            --secondary-color: #71c055;
+            --secondary-color-rgb: 113, 192, 85;
+        }
+
+        body {
+            background-color: #f8faf6;
+            font-family: 'Roboto', sans-serif;
+            color: #2d3748;
+        }
+
+        #subheader {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 90px 0;
+        }
+
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .card {
+            border-radius: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 0.75rem;
+            padding: 12px 24px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            border: none;
+            border-radius: 0.75rem;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-secondary {
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            border-radius: 0.75rem;
+            padding: 12px 24px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-secondary:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #d1e0c9;
+            border-radius: 0.75rem;
+            padding: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), 0.25);
+        }
+
+        .form-label {
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        .modal-content {
+            border-radius: 1.5rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-body .nav-tabs {
+            border-bottom: 3px solid #e6efe2;
+        }
+
+        .modal-body .nav-tabs .nav-link {
+            border: none;
+            color: #4a5568;
+            font-weight: 500;
+            padding: 12px 24px;
+            border-radius: 0.5rem 0.5rem 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .modal-body .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            background: rgba(var(--primary-color-rgb), 0.1);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .modal-body .nav-tabs .nav-link:hover {
+            color: var(--secondary-color);
+            background: rgba(var(--secondary-color-rgb), 0.05);
+        }
+        
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .text-white-75 {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .bg-light {
+             background-color: #f8fcf7 !important;
+             border: 1px solid #e6efe2;
+        }
+
+        #back-to-top {
+            background: var(--secondary-color);
+            border: none;
+            bottom: 40px;
+            right: 40px;
+            padding: 15px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        #back-to-top:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .account-nav-card {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .account-nav .nav-link {
+            text-align: left;
+            padding: 14px 20px;
+            font-weight: 500;
+            color: #4a5568;
+            border-radius: 0.75rem;
+            margin-bottom: 5px;
+            transition: all 0.2s ease;
+        }
+        
+        .account-nav .nav-link i {
+            width: 20px;
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .account-nav .nav-link:hover {
+            background-color: rgba(var(--secondary-color-rgb), 0.05);
+            color: var(--secondary-color);
+        }
+        
+        .account-nav .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(var(--primary-color-rgb), 0.4);
+        }
+        
+        .account-nav .nav-link.text-danger:hover {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545 !important;
+        }
+    </style>
+</body>
+</html>

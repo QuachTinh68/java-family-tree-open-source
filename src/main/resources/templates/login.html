@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vn" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments :: page_head(${pageTitle}, 'none')">
+</head>
+
+<body class="nk-body bg-white npc-general pg-auth">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-container">
+                   
+                </div>
+                <h1 class="login-title">ĐĂNG NHẬP</h1>
+                <p class="login-subtitle">Hệ thống quản lý gia phả</p>
+            </div>
+                                <form th:action="@{/login}" method="POST" class="form-validate is-alter" autocomplete="off">
+									<div th:if="${param.error}">
+										<p class="text-danger">[[${session.SPRING_SECURITY_LAST_EXCEPTION.message}]]</p>
+									</div>
+									<div th:if="${param.logout}">
+										<p class="text-warning">Bạn đã đăng xuất thành công!</p>
+                </div>
+
+									<div class="form-group">
+                    <label class="form-label" for="username">Tên đăng nhập</label>
+                    <input autocomplete="off" type="text" name="username" id="username" class="form-control form-control-lg" required placeholder="Nhập tài khoản">
+                                        </div>
+                
+                                    <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                            <label class="form-label" for="password">Mật khẩu</label>
+                                            <a class="link link-primary link-sm" tabindex="-1" th:href="@{/api/forgot_password}">Quên mật khẩu?</a>
+                                        </div>
+                    <div class="form-control-wrap" style="position: relative;">
+                        <input autocomplete="new-password" type="password" name="password" id="password" class="form-control form-control-lg" required placeholder="Nhập mật khẩu">
+                        <a tabindex="-1" href="#" class="form-icon form-icon-right passcode-switch lg" data-target="password" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%);">
+                                                <em class="passcode-icon icon-show icon ni ni-eye"></em>
+                                                <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
+                                            </a>
+                    </div>
+                                        </div>
+                
+                <div class="custom-control custom-switch" style="margin-bottom: 1.5rem;">
+                    <input type="checkbox" class="custom-control-input" name="remember-me" id="customSwitch1">
+                    <label class="custom-control-label" for="customSwitch1">Nhớ tôi</label>
+									</div>
+                
+                <div class="form-group">
+                    <button class="btn btn-lg btn-login">Đăng nhập</button>
+                                    </div>
+                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
+            </form>
+            <div class="form-note-s2">Bạn chưa có tài khoản? <a th:href="@{/api/register}"><strong>Đăng kí</strong></a></div>
+            
+            <div class="nk-auth-footer">
+                                    <p>&copy; 2023 by Nguyễn Văn Nghĩa. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Login CSS - Load after all other CSS to ensure override -->
+    <link th:href="@{/css/login.css}" rel="stylesheet" type="text/css">
+    
+    <!-- JavaScript -->
+    <script th:src="@{/js/bundle.js?ver=3.2.0}"></script>
+    <script th:src="@{/js/scripts.js?ver=3.2.0}"></script>
+    
+    <!-- select region modal -->
+
+</html>

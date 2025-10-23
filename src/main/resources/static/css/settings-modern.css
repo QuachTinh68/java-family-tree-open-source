@@ -1,0 +1,531 @@
+/* Modern Settings Page Styles - Smooth & Contemporary */
+
+/* Dashboard Menu Styles - Load Early to Prevent FOUC */
+.nk-sidebar.is-dark .nk-menu-link {
+    background: transparent !important;
+    color: #b8c5d1 !important;
+    border-left: 3px solid transparent !important;
+}
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-link.active {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.25) 0%, rgba(46, 139, 87, 0.18) 100%) !important;
+    color: #ffffff !important;
+    border-left: 4px solid #2E8B57 !important;
+}
+
+/* Modern Settings Theme */
+.settings-modern-theme {
+    --primary-green: #2E8B57;
+    --primary-green-light: #3CB371;
+    --primary-green-dark: #228B22;
+    --green-gradient: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+    --green-shadow: 0 8px 32px rgba(46, 139, 87, 0.15);
+    --green-hover: rgba(46, 139, 87, 0.08);
+    --green-light-bg: rgba(46, 139, 87, 0.03);
+    --green-border: rgba(46, 139, 87, 0.15);
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 40px rgba(0, 0, 0, 0.12);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Page Title with Modern Gradient */
+.settings-modern-theme .nk-block-title {
+    background: linear-gradient(135deg, #2E8B57 0%, #3CB371 50%, #228B22 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    font-size: 2.2rem;
+    margin-bottom: 0;
+    text-shadow: 0 2px 4px rgba(46, 139, 87, 0.1);
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    0% { filter: brightness(1); }
+    100% { filter: brightness(1.1); }
+}
+
+/* Glass Morphism Card */
+.settings-modern-theme .card-enhanced {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    position: relative;
+}
+
+.settings-modern-theme .card-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--green-gradient);
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.settings-modern-theme .card-enhanced:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.settings-modern-theme .card-enhanced:hover::before {
+    opacity: 1;
+}
+
+/* Modern Tab Navigation */
+.settings-modern-theme .nav-tabs {
+    border: none;
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.05) 0%, rgba(60, 179, 113, 0.05) 100%);
+    border-radius: 15px;
+    padding: 8px;
+    margin: -20px -20px 20px -20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.settings-modern-theme .nav-tabs::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.settings-modern-theme .nav-tabs .nav-item {
+    margin: 0 4px;
+}
+
+.settings-modern-theme .nav-tabs .nav-link {
+    border: none;
+    border-radius: 12px;
+    padding: 16px 24px;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.settings-modern-theme .nav-tabs .nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--green-gradient);
+    opacity: 0;
+    transition: var(--transition-smooth);
+    border-radius: 12px;
+}
+
+.settings-modern-theme .nav-tabs .nav-link .icon,
+.settings-modern-theme .nav-tabs .nav-link span {
+    position: relative;
+    z-index: 1;
+}
+
+.settings-modern-theme .nav-tabs .nav-link:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(46, 139, 87, 0.3);
+}
+
+.settings-modern-theme .nav-tabs .nav-link:hover::before {
+    opacity: 1;
+}
+
+.settings-modern-theme .nav-tabs .nav-link.active {
+    color: white;
+    background: var(--green-gradient);
+    box-shadow: 0 8px 25px rgba(46, 139, 87, 0.4);
+    transform: translateY(-2px);
+}
+
+.settings-modern-theme .nav-tabs .nav-link.active::before {
+    opacity: 1;
+}
+
+/* Modern Form Styling */
+.settings-modern-theme .form-group {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.settings-modern-theme .form-label {
+    color: #374151;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    display: block;
+    position: relative;
+    padding-left: 8px;
+}
+
+.settings-modern-theme .form-label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 20px;
+    background: var(--green-gradient);
+    border-radius: 2px;
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.settings-modern-theme .form-group:focus-within .form-label::before {
+    opacity: 1;
+}
+
+.settings-modern-theme .form-control {
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.settings-modern-theme .form-control:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.1);
+    background: white;
+    transform: translateY(-2px);
+}
+
+.settings-modern-theme .form-control:hover {
+    border-color: var(--primary-green-light);
+    transform: translateY(-1px);
+}
+
+/* File Upload Styling */
+.settings-modern-theme #myfileupload {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.05) 0%, rgba(60, 179, 113, 0.05) 100%);
+    border: 2px dashed var(--green-border);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.settings-modern-theme #myfileupload::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(46, 139, 87, 0.1) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: var(--transition-smooth);
+}
+
+.settings-modern-theme #myfileupload:hover {
+    border-color: var(--primary-green);
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.1) 0%, rgba(60, 179, 113, 0.1) 100%);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+}
+
+.settings-modern-theme #myfileupload:hover::before {
+    transform: translateX(100%);
+}
+
+.settings-modern-theme #thumbnail {
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+    border: 3px solid white;
+}
+
+.settings-modern-theme #thumbnail:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+.settings-modern-theme .custom-file-upload {
+    background: var(--green-gradient);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: var(--transition-bounce);
+    position: relative;
+    overflow: hidden;
+}
+
+.settings-modern-theme .custom-file-upload::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: var(--transition-smooth);
+}
+
+.settings-modern-theme .custom-file-upload:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(46, 139, 87, 0.4);
+}
+
+.settings-modern-theme .custom-file-upload:hover::before {
+    left: 100%;
+}
+
+/* Modern Buttons */
+.settings-modern-theme .btn-outline-primary {
+    background: transparent;
+    border: 2px solid var(--primary-green);
+    color: var(--primary-green);
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: var(--transition-bounce);
+    position: relative;
+    overflow: hidden;
+}
+
+.settings-modern-theme .btn-outline-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--green-gradient);
+    transition: var(--transition-smooth);
+    z-index: -1;
+}
+
+.settings-modern-theme .btn-outline-primary:hover {
+    color: white;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(46, 139, 87, 0.4);
+    border-color: transparent;
+}
+
+.settings-modern-theme .btn-outline-primary:hover::before {
+    left: 0;
+}
+
+.settings-modern-theme .btn-outline-light {
+    background: transparent;
+    border: 2px solid #e5e7eb;
+    color: #6b7280;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.settings-modern-theme .btn-outline-light:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #374151;
+    transform: translateY(-2px);
+}
+
+/* Summernote Editor Styling */
+.settings-modern-theme .summernote {
+    border: 2px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    transition: var(--transition-smooth) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+.settings-modern-theme .summernote:focus {
+    border-color: var(--primary-green) !important;
+    box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.1) !important;
+    background: white !important;
+}
+
+.settings-modern-theme .note-editor {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+.settings-modern-theme .note-toolbar {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.05) 0%, rgba(60, 179, 113, 0.05) 100%) !important;
+    border-bottom: 1px solid var(--green-border) !important;
+}
+
+/* Tab Content Animation */
+.settings-modern-theme .tab-content {
+    position: relative;
+}
+
+.settings-modern-theme .tab-pane {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form Row Enhancements */
+.settings-modern-theme .row.g-4 {
+    margin: 0 -12px;
+}
+
+.settings-modern-theme .row.g-4 > [class*="col-"] {
+    padding: 0 12px;
+    margin-bottom: 24px;
+}
+
+/* Loading States */
+.settings-modern-theme .form-control:disabled {
+    background: #f9fafb;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.settings-modern-theme .form-control:disabled:hover {
+    transform: none;
+    border-color: #e5e7eb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .settings-modern-theme .nk-block-title {
+        font-size: 1.8rem;
+    }
+    
+    .settings-modern-theme .nav-tabs .nav-link {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .settings-modern-theme .form-control {
+        padding: 14px 16px;
+    }
+    
+    .settings-modern-theme .card-enhanced {
+        border-radius: 16px;
+    }
+    
+    .settings-modern-theme .btn-outline-primary,
+    .settings-modern-theme .btn-outline-light {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .settings-modern-theme .nav-tabs {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .settings-modern-theme .nav-tabs .nav-link {
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .settings-modern-theme {
+        --glass-bg: rgba(17, 24, 39, 0.95);
+        --glass-border: rgba(255, 255, 255, 0.1);
+    }
+    
+    .settings-modern-theme .form-control {
+        background: rgba(31, 41, 55, 0.8);
+        color: #f9fafb;
+        border-color: #374151;
+    }
+    
+    .settings-modern-theme .form-control:focus {
+        background: #1f2937;
+        border-color: var(--primary-green);
+    }
+    
+    .settings-modern-theme .form-label {
+        color: #f9fafb;
+    }
+}
+
+/* Accessibility Enhancements */
+.settings-modern-theme .form-control:focus {
+    outline: none;
+}
+
+.settings-modern-theme .btn:focus {
+    outline: 2px solid var(--primary-green);
+    outline-offset: 2px;
+}
+
+.settings-modern-theme .nav-link:focus {
+    outline: 2px solid var(--primary-green);
+    outline-offset: 2px;
+}
+
+/* Smooth Scrolling */
+.settings-modern-theme {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+.settings-modern-theme ::-webkit-scrollbar {
+    width: 8px;
+}
+
+.settings-modern-theme ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.settings-modern-theme ::-webkit-scrollbar-thumb {
+    background: var(--green-gradient);
+    border-radius: 4px;
+}
+
+.settings-modern-theme ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-green-dark);
+}

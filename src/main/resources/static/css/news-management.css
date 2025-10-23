@@ -1,0 +1,669 @@
+/* News Management Page Styles */
+
+/* Dashboard Menu Styles - Load Early to Prevent FOUC */
+.nk-sidebar.is-dark .nk-menu-link {
+    background: transparent !important;
+    color: #b8c5d1 !important;
+    border-left: 3px solid transparent !important;
+}
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-link.active {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.25) 0%, rgba(46, 139, 87, 0.18) 100%) !important;
+    color: #ffffff !important;
+    border-left: 4px solid #2E8B57 !important;
+}
+
+/* Custom Green Theme for News Management Page */
+.news-page-theme {
+    --primary-green: #2E8B57;
+    --primary-green-light: #3CB371;
+    --primary-green-dark: #228B22;
+    --green-gradient: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+    --green-shadow: 0 4px 15px rgba(46, 139, 87, 0.2);
+    --green-hover: rgba(46, 139, 87, 0.1);
+    --green-light-bg: rgba(46, 139, 87, 0.05);
+    --green-border: rgba(46, 139, 87, 0.2);
+}
+
+/* Page Title Styling */
+.news-page-theme .page-title {
+    background: var(--green-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 0;
+}
+
+/* Card Header Enhancement */
+.news-page-theme .card-header-green {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.05) 0%, rgba(60, 179, 113, 0.05) 100%);
+    border-left: 4px solid var(--primary-green);
+    border-radius: 8px 8px 0 0;
+    padding: 1.5rem;
+}
+
+/* Button Styling */
+.news-page-theme .btn-primary-green {
+    background: var(--green-gradient);
+    border: none;
+    color: white;
+    box-shadow: var(--green-shadow);
+    transition: all 0.3s ease;
+}
+
+.news-page-theme .btn-primary-green:hover {
+    background: linear-gradient(135deg, #228B22 0%, #2E8B57 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 139, 87, 0.3);
+}
+
+.news-page-theme .btn-outline-green {
+    border: 2px solid var(--primary-green);
+    color: var(--primary-green);
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.news-page-theme .btn-outline-green:hover {
+    background: var(--primary-green);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Modal Styling */
+.news-page-theme .modal-header-green {
+    background: var(--green-gradient);
+    color: white;
+    border-radius: 8px 8px 0 0;
+}
+
+.news-page-theme .modal-header-green .modal-title {
+    font-weight: 600;
+    color: white;
+}
+
+.news-page-theme .modal-header-green .close {
+    color: white;
+    opacity: 0.8;
+}
+
+.news-page-theme .modal-header-green .close:hover {
+    opacity: 1;
+}
+
+/* Form Styling */
+.news-page-theme .form-control-green:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+.news-page-theme .form-label-green {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+}
+
+.news-page-theme .form-select-green:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+/* Table Enhancement */
+.news-page-theme .table-green thead th {
+    background: var(--green-gradient);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.news-page-theme .table-green tbody tr:hover {
+    background-color: var(--green-hover);
+}
+
+/* Action Buttons */
+.news-page-theme .action-btn-green {
+    background: var(--primary-green);
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.news-page-theme .action-btn-green:hover {
+    background: var(--primary-green-dark);
+    transform: translateY(-1px);
+}
+
+/* Dropdown Enhancement */
+.news-page-theme .dropdown-menu-green .dropdown-item:hover {
+    background-color: var(--green-hover);
+    color: var(--primary-green-dark);
+}
+
+/* Card Enhancement */
+.news-page-theme .card-enhanced {
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(46, 139, 87, 0.1);
+    transition: all 0.3s ease;
+}
+
+.news-page-theme .card-enhanced:hover {
+    box-shadow: 0 4px 20px rgba(46, 139, 87, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Form Group Enhancement */
+.news-page-theme .form-group-enhanced {
+    margin-bottom: 1.5rem;
+}
+
+.news-page-theme .form-group-enhanced .form-label {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.news-page-theme .form-group-enhanced .form-control,
+.news-page-theme .form-group-enhanced .form-select {
+    border: 1px solid var(--green-border);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.news-page-theme .form-group-enhanced .form-control:focus,
+.news-page-theme .form-group-enhanced .form-select:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+/* News Container */
+.news-page-theme .news-container {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.02) 0%, rgba(60, 179, 113, 0.02) 100%);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+/* Search Section */
+.news-page-theme .search-section {
+    background: var(--green-light-bg);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--green-border);
+}
+
+/* Tab Styling */
+.news-page-theme .nav-tabs .nav-link {
+    color: var(--primary-green-dark);
+    border: 1px solid transparent;
+    border-radius: 6px 6px 0 0;
+    transition: all 0.3s ease;
+}
+
+.news-page-theme .nav-tabs .nav-link:hover {
+    border-color: var(--green-border);
+    background-color: var(--green-hover);
+}
+
+.news-page-theme .nav-tabs .nav-link.active {
+    color: white;
+    background: var(--green-gradient);
+    border-color: var(--primary-green);
+}
+
+/* Form Icon Styling */
+.news-page-theme .form-icon-left .icon {
+    color: var(--primary-green);
+}
+
+.news-page-theme .form-control-wrap .form-icon-left + .form-control {
+    padding-left: 3rem;
+}
+
+/* Custom Control Styling */
+.news-page-theme .custom-control-group {
+    background: var(--green-light-bg);
+    border-radius: 6px;
+    padding: 1rem;
+    border: 1px solid var(--green-border);
+}
+
+.news-page-theme .custom-control-group input[type="checkbox"]:checked + label {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+}
+
+/* Enhanced Checkbox Styling for Modal */
+.news-page-theme .custom-control-input {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    margin-right: 0.5rem;
+    cursor: pointer;
+    appearance: none;
+    border: 2px solid var(--green-border);
+    border-radius: 4px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.news-page-theme .custom-control-input:hover {
+    border-color: var(--primary-green);
+    box-shadow: 0 2px 8px rgba(46, 139, 87, 0.2);
+}
+
+.news-page-theme .custom-control-input:checked {
+    background: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.news-page-theme .custom-control-input:checked::after {
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.news-page-theme .custom-control-label {
+    cursor: pointer;
+    user-select: none;
+    color: var(--primary-green-dark);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.news-page-theme .custom-control-label:hover {
+    color: var(--primary-green);
+}
+
+.news-page-theme .custom-control-input:checked + .custom-control-label {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+}
+
+.news-page-theme .custom-control-label.checked {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+}
+
+/* Summernote Editor Styling */
+.news-page-theme .summernote {
+    border: 1px solid var(--green-border) !important;
+    border-radius: 6px !important;
+}
+
+.news-page-theme .summernote:focus {
+    border-color: var(--primary-green) !important;
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25) !important;
+}
+
+/* Status Indicators */
+.news-page-theme .status-active {
+    color: var(--primary-green);
+    font-weight: 600;
+}
+
+.news-page-theme .status-inactive {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+/* Loading and Animation */
+@keyframes greenPulse {
+    0% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(46, 139, 87, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0); }
+}
+
+.news-page-theme .btn-primary-green:active {
+    animation: greenPulse 0.6s;
+}
+
+/* DataTable Customization */
+.news-page-theme .dataTables_wrapper .dataTables_length,
+.news-page-theme .dataTables_wrapper .dataTables_filter,
+.news-page-theme .dataTables_wrapper .dataTables_info,
+.news-page-theme .dataTables_wrapper .dataTables_paginate {
+    color: var(--primary-green-dark);
+}
+
+.news-page-theme .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--green-gradient) !important;
+    border-color: var(--primary-green) !important;
+    color: white !important;
+}
+
+.news-page-theme .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: var(--green-hover) !important;
+    border-color: var(--primary-green) !important;
+    color: var(--primary-green-dark) !important;
+}
+
+/* Modal Form Enhancement */
+.news-page-theme .modal-content {
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+    box-shadow: var(--green-shadow);
+}
+
+.news-page-theme .modal-body {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.01) 0%, rgba(60, 179, 113, 0.01) 100%);
+}
+
+/* Date Picker Styling */
+.news-page-theme .date-picker {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%232E8B57'%3e%3cpath fill-rule='evenodd' d='M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z' clip-rule='evenodd'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .news-page-theme .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .news-page-theme .card-header-green {
+        padding: 1rem;
+    }
+    
+    .news-page-theme .form-group-enhanced {
+        margin-bottom: 1rem;
+    }
+    
+    .news-page-theme .news-container {
+        padding: 0.5rem;
+    }
+    
+    .news-page-theme .search-section {
+        padding: 1rem;
+    }
+    
+    .news-page-theme .nav-tabs .nav-link {
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/* News Specific Enhancements */
+.news-page-theme .news-item {
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.news-page-theme .news-item:hover {
+    box-shadow: 0 4px 15px rgba(46, 139, 87, 0.1);
+    transform: translateY(-2px);
+}
+
+.news-page-theme .news-title {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.news-page-theme .news-meta {
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.news-page-theme .news-views {
+    color: var(--primary-green);
+    font-weight: 600;
+}
+
+/* Toggle Button Enhancement */
+.news-page-theme .btn-trigger {
+    background: var(--green-gradient);
+    border: none;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.news-page-theme .btn-trigger:hover {
+    background: linear-gradient(135deg, #228B22 0%, #2E8B57 100%);
+    transform: translateY(-1px);
+}
+
+/* News Edit Page Specific Enhancements */
+.news-page-theme .news-edit-container {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.02) 0%, rgba(60, 179, 113, 0.02) 100%);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 1rem 0;
+    border: 1px solid var(--green-border);
+    box-shadow: 0 4px 20px rgba(46, 139, 87, 0.08);
+}
+
+.news-page-theme .news-edit-header {
+    background: var(--green-gradient);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(46, 139, 87, 0.2);
+}
+
+.news-page-theme .news-edit-header h3 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+/* Enhanced Form Layout */
+.news-page-theme .news-edit-form {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 15px rgba(46, 139, 87, 0.1);
+}
+
+.news-page-theme .form-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--green-light-bg);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-green);
+}
+
+.news-page-theme .form-section-title {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.news-page-theme .form-section-title::before {
+    content: "📝";
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* Enhanced Textarea Styling */
+.news-page-theme .form-control-green[rows="3"] {
+    min-height: 100px;
+    resize: vertical;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.news-page-theme .form-control-green[rows="8"] {
+    min-height: 200px;
+    resize: vertical;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Enhanced Checkbox Styling */
+.news-page-theme .custom-control-group {
+    background: white;
+    border: 2px solid var(--green-border);
+    border-radius: 8px;
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.news-page-theme .custom-control-group:hover {
+    border-color: var(--primary-green);
+    box-shadow: 0 2px 10px rgba(46, 139, 87, 0.1);
+}
+
+.news-page-theme .custom-control-input:checked + .custom-control-label {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+}
+
+/* Enhanced Button Group */
+.news-page-theme .btn-group-enhanced {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    background: var(--green-light-bg);
+    border-radius: 8px;
+}
+
+.news-page-theme .btn-lg {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Enhanced Summernote Editor */
+.news-page-theme .note-editor {
+    border: 2px solid var(--green-border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 10px rgba(46, 139, 87, 0.1) !important;
+}
+
+.news-page-theme .note-editor:focus-within {
+    border-color: var(--primary-green) !important;
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25) !important;
+}
+
+.news-page-theme .note-toolbar {
+    background: var(--green-light-bg) !important;
+    border-bottom: 1px solid var(--green-border) !important;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+.news-page-theme .note-btn {
+    color: var(--primary-green-dark) !important;
+    border-color: var(--green-border) !important;
+}
+
+.news-page-theme .note-btn:hover {
+    background: var(--green-hover) !important;
+    color: var(--primary-green) !important;
+}
+
+/* Enhanced Date Picker */
+.news-page-theme .date-picker {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%232E8B57'%3e%3cpath fill-rule='evenodd' d='M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z' clip-rule='evenodd'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem;
+}
+
+/* Loading States */
+.news-page-theme .form-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.news-page-theme .form-loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--green-border);
+    border-top-color: var(--primary-green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Success States */
+.news-page-theme .form-success {
+    border-color: var(--primary-green) !important;
+    background-color: rgba(46, 139, 87, 0.05) !important;
+}
+
+.news-page-theme .form-success::after {
+    content: "✓";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-green);
+    font-weight: bold;
+}
+
+/* Error States */
+.news-page-theme .form-error {
+    border-color: #dc3545 !important;
+    background-color: rgba(220, 53, 69, 0.05) !important;
+}
+
+.news-page-theme .form-error::after {
+    content: "✗";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Responsive Enhancements for Edit Page */
+@media (max-width: 768px) {
+    .news-page-theme .news-edit-container {
+        padding: 1rem;
+        margin: 0.5rem 0;
+    }
+    
+    .news-page-theme .news-edit-form {
+        padding: 1rem;
+    }
+    
+    .news-page-theme .form-section {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .news-page-theme .btn-group-enhanced {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .news-page-theme .btn-lg {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+}

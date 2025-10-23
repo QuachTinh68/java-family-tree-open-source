@@ -1,0 +1,169 @@
+/* User Management Page Styles */
+
+/* Dashboard Menu Styles - Load Early to Prevent FOUC */
+.nk-sidebar.is-dark .nk-menu-link {
+    background: transparent !important;
+    color: #b8c5d1 !important;
+    border-left: 3px solid transparent !important;
+}
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-link.active {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.25) 0%, rgba(46, 139, 87, 0.18) 100%) !important;
+    color: #ffffff !important;
+    border-left: 4px solid #2E8B57 !important;
+}
+
+/* Custom Green Theme for User Management Page */
+.user-page-theme {
+    --primary-green: #2E8B57;
+    --primary-green-light: #3CB371;
+    --primary-green-dark: #228B22;
+    --green-gradient: linear-gradient(135deg, #2E8B57 0%, #3CB371 100%);
+    --green-shadow: 0 4px 15px rgba(46, 139, 87, 0.2);
+    --green-hover: rgba(46, 139, 87, 0.1);
+}
+
+/* Page Title Styling */
+.page-title {
+    background: var(--green-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 0;
+}
+
+/* Card Header Enhancement */
+.card-header-green {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.05) 0%, rgba(60, 179, 113, 0.05) 100%);
+    border-left: 4px solid var(--primary-green);
+    border-radius: 8px 8px 0 0;
+    padding: 1.5rem;
+}
+
+/* Button Styling */
+.btn-primary-green {
+    background: var(--green-gradient);
+    border: none;
+    color: white;
+    box-shadow: var(--green-shadow);
+    transition: all 0.3s ease;
+}
+
+.btn-primary-green:hover {
+    background: linear-gradient(135deg, #228B22 0%, #2E8B57 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 139, 87, 0.3);
+}
+
+.btn-outline-green {
+    border: 2px solid var(--primary-green);
+    color: var(--primary-green);
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-green:hover {
+    background: var(--primary-green);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Modal Styling */
+.modal-header-green {
+    background: var(--green-gradient);
+    color: white;
+    border-radius: 8px 8px 0 0;
+}
+
+.modal-header-green .modal-title {
+    font-weight: 600;
+    color: white;
+}
+
+.modal-header-green .close {
+    color: white;
+    opacity: 0.8;
+}
+
+.modal-header-green .close:hover {
+    opacity: 1;
+}
+
+/* Form Styling */
+.form-control-green:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+.form-label-green {
+    color: var(--primary-green-dark);
+    font-weight: 600;
+}
+
+/* Table Enhancement */
+.table-green thead th {
+    background: var(--green-gradient);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-green tbody tr:hover {
+    background-color: var(--green-hover);
+}
+
+/* Action Buttons */
+.action-btn-green {
+    background: var(--primary-green);
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.action-btn-green:hover {
+    background: var(--primary-green-dark);
+    transform: translateY(-1px);
+}
+
+/* Dropdown Enhancement */
+.dropdown-menu-green .dropdown-item:hover {
+    background-color: var(--green-hover);
+    color: var(--primary-green-dark);
+}
+
+/* Status Indicators */
+.status-active {
+    color: var(--primary-green);
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+/* Loading and Animation */
+@keyframes greenPulse {
+    0% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(46, 139, 87, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0); }
+}
+
+.btn-primary-green:active {
+    animation: greenPulse 0.6s;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .card-header-green {
+        padding: 1rem;
+    }
+}

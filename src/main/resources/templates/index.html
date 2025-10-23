@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vn" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments :: client_head('Trang chủ', 'none')"></head>
+
+<body>
+    <div id="wrapper">
+        <!-- page preloader begin -->
+        <div id="de-loader"></div>
+        <!-- page preloader close -->
+
+        <!-- header begin -->
+        <header th:replace="common/headerLD :: headerLD"></header>
+        <!-- header close -->
+        <!-- content begin -->
+        <div class="no-bottom no-top" id="content">
+            <div id="top"></div>
+
+            <section class="no-top no-bottom jarallax position-relative full-height hero-section" aria-label="section" data-bgimage="url(/client/images/eco.jpg) center" style="background-repeat: no-repeat; background-size:contain ;">
+                <div class="overlay-bg no-top no-bottom light-8">
+                    <div class="v-center">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h1>Lưu trữ và kết nối <span class="color-gradient">gia đình</span></h1>
+                                    <p class="lead">Family Tree giúp bạn gìn giữ ký ức và kết nối các thế hệ qua cây gia phả số hóa.</p>
+                                    <form action='#' class="row" data-wow-delay="1.25s" id='form_sb' method="post" name="form_sb">
+                                        <div class="col">
+                                            <div class="spacer-10"></div>
+                                            <input class="form-control" id='domain_name' name='domain_name' placeholder="Email của bạn để bắt đầu" type='text'> <a id="btn-submit" th:href="@{/api/register}"><i class="arrow_right"></i></a>
+                                            <div class="clearfix"></div>
+                                            <div class="spacer-10"></div>
+                                            <p class="d-small">*Bắt đầu hành trình khám phá gia đình ngay hôm nay.</p>
+											<!--
+                                            <div class="domain-ext pos-left">
+                                                <div class="ext">
+                                                    <h4 class="id-color">Miễn phí</h4>
+                                                    Cơ bản
+                                                </div>
+                                                <div class="ext">
+                                                    <h4 class="id-color">200.000VNĐ</h4>
+                                                    Gia đình/năm
+                                                </div>
+                                                <div class="ext">
+                                                    <h4 class="id-color">500.000VNĐ</h4>
+                                                    Dòng họ/năm
+                                                </div>
+                                                <div class="ext">
+                                                    <h4 class="id-color">1.000.000VNĐ</h4>
+                                                    Doanh nghiệp/năm
+                                                </div>
+                                            </div>
+											-->
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="col-md-6 xs-hide">
+                                    <img src="/client/images/misc/anh_index.png" class="img-fluid anim-up-down" alt=""> <!-- Ảnh placeholder -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session 2: Các tính năng chính -->
+            <section class="no-top">
+                <div class="container">
+                    <div class="row align-items-center mb-40">
+						<div class="col-lg-6 offset-lg-3 text-center">
+						 	<h5 class="s2">Các chức năng chính</h5>
+						    <h2>FAMILY TREE</h2>
+						  	<!--<p class="lead">Xây dựng cây gia phả trở nên đơn giản với 4 bước cơ bản, giúp bạn dễ dàng bắt đầu hành trình khám phá gia đình.</p>-->
+						    <div class="spacer-20"></div>
+						</div>
+                        <div class="col-md-6">
+                            <img src="/client/images/misc/cn11.png" class="img-fluid anim-up-down" alt=""> <!-- Ảnh cây gia phả -->
+                        </div>
+                        <div class="col-md-6">
+                            <h2>01. Cây gia phả</h2>
+                            <p>Khám phá các tính năng nổi bật</p>
+                            <ul class="ul-style-2">
+                                <li><h4>🌳 Cây gia phả trực quan</h4><p class="d-small">Hiển thị mối quan hệ gia đình dưới dạng cây phả hệ đẹp mắt</p></li>
+                                <li><h4>📄 Xuất báo cáo</h4><p class="d-small">Tạo và xuất cây gia phả dưới nhiều định dạng khác nhau</p></li>
+                                <li><h4>📱 Tìm kiếm dễ dàng</h4><p class="d-small">Tìm kiếm thành viên dễ dàng, nhanh chóng</p></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h2>02. Quản lý thành viên</h2>
+                            <p>Quản lý thông tin với các công cụ mạnh mẽ</p>
+                            <ul class="ul-style-2">
+                                <li><h4>👥 Quản lý thành viên</h4><p class="d-small">Lưu trữ thông tin chi tiết về từng thành viên trong gia đình</p></li>
+                                <li><h4>🔍 Tìm kiếm thông minh</h4><p class="d-small">Tìm kiếm và lọc thành viên theo nhiều tiêu chí</p></li>
+                                <li><h4>💑 Quan hệ gia đình</h4><p class="d-small">Thiết lập và quản lý mối quan hệ vợ chồng, con cái</p></li>
+								<li><h4>📄 Xuất báo cáo</h4><p class="d-small">Xuất file dễ dàng.</p></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <img src="/client/images/misc/cn22.png" class="img-fluid anim-up-down" alt=""> <!-- Ảnh quản lý thành viên -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session 3: Số gia đình tin tưởng, Số thành viên được lưu trữ,... -->
+            <section class="no-top">
+                <div class="container">
+                    <div class="row g-custom-x force-text-center">
+                        <div class="col-md-3 col-sm-6 mb-sm-30">
+                            <div class="de_count wow fadeInUp">
+                                <h3 class="timer" data-to="2500" data-speed="3000">0</h3>
+                                Gia đình tin tưởng
+                                <p class="d-small">Hơn 2.500 gia đình đã tin tưởng và sử dụng dịch vụ của chúng tôi.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-sm-30">
+                            <div class="de_count wow fadeInUp">
+                                <h3 class="timer" data-to="15000" data-speed="3000">0</h3>
+                                Thành viên được lưu trữ
+                                <p class="d-small">Hơn 15.000 thành viên gia đình đã được lưu trữ và quản lý.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-sm-30">
+                            <div class="de_count wow fadeInUp">
+                                <h3 class="timer" data-to="63" data-speed="3000">0</h3>
+                                Tỉnh thành phục vụ
+                                <p class="d-small">Phục vụ khách hàng trên khắp 63 tỉnh thành Việt Nam.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-sm-30">
+                            <div class="de_count wow fadeInUp">
+                                <h3 class="timer" data-to="5" data-speed="3000">0</h3>
+                                Năm kinh nghiệm
+                                <p class="d-small">5 năm kinh nghiệm trong lĩnh vực quản lý gia phả số hóa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session 4: Cách thức hoạt động -->
+            <section id="section-steps" class="no-top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6 offset-lg-3 text-center">
+                            <h5 class="s2">Quy trình đơn giản</h5>
+                            <h2>Cách thức hoạt động</h2>
+                            <p class="lead">Xây dựng cây gia phả trở nên đơn giản với 4 bước cơ bản, giúp bạn dễ dàng bắt đầu hành trình khám phá gia đình.</p>
+                            <div class="spacer-20"></div>
+                        </div>
+                        <div class="col-md-12 wow fadeInUp">
+                            <div class="container-timeline">
+                                <ul>
+                                    <li>
+                                        <h4>Đăng ký tài khoản</h4>
+                                        <p>Tạo tài khoản miễn phí để bắt đầu xây dựng cây gia phả của gia đình bạn. Chỉ cần email và mật khẩu.</p>
+                                    </li>
+                                    <li>
+                                        <h4>Nhập thông tin gia đình</h4>
+                                        <p>Thêm thông tin về các thành viên trong gia đình, bao gồm tên, ngày sinh, mối quan hệ và các thông tin quan trọng khác.</p>
+                                    </li>
+                                    <li>
+                                        <h4>Xây dựng cây gia phả</h4>
+                                        <p>Sử dụng công cụ trực quan để tạo và chỉnh sửa cây gia phả, thiết lập mối quan hệ giữa các thành viên.</p>
+                                    </li>
+                                    <li>
+                                        <h4>Chia sẻ với gia đình</h4>
+                                        <p>Mời các thành viên khác trong gia đình tham gia, cùng nhau cập nhật và hoàn thiện cây gia phả.</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session 5: Vị trí máy chủ -->
+            <section id="section-locations" class="no-top no-bottom" data-bgimage='url(/client/images/background/1.jpg) top'>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6 offset-lg-3">
+                            <div class="col text-center">
+                                <h5 class="s2">Phát hiện</h5>
+                                <h2>Vị trí máy chủ</h2>
+                                <p class="lead">Phạm vi toàn cầu giúp tăng tốc độ trang web và trải nghiệm người dùng.</p>
+                                <div class="spacer-20"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 wow fadeInUp">
+                            <div class="p-sm-30 pb-sm-0 mb-sm-0">
+                                <div class="de-map-hotspot">
+                                    <div class="de-spot wow fadeIn" style="top:39%; left:20%">
+                                        <span>United&nbsp;States</span>
+                                        <div class="de-circle-1"></div>
+                                        <div class="de-circle-2"></div>
+                                    </div>
+                                    <div class="de-spot wow fadeIn" style="top:68%; left:80%">
+                                        <span>Indonesia</span>
+                                        <div class="de-circle-1"></div>
+                                        <div class="de-circle-2"></div>
+                                    </div>
+                                    <div class="de-spot wow fadeIn" style="top:53%; left:78%">
+                                        <span>Vietnamese</span>
+                                        <div class="de-circle-1"></div>
+                                        <div class="de-circle-2"></div>
+                                    </div>
+                                    <div class="de-spot wow fadeIn" style="top:45%; left:75%">
+                                        <span>China</span>
+                                        <div class="de-circle-1"></div>
+                                        <div class="de-circle-2"></div>
+                                    </div>
+                                    <div class="de-spot wow fadeIn" style="top:36%; left:48%">
+                                        <span>France</span>
+                                        <div class="de-circle-1"></div>
+                                        <div class="de-circle-2"></div>
+                                    </div>
+                                    <img src="/client/images/misc/map.png" class="img-fluid" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="spacer-double"></div>
+                </div>
+            </section>
+
+            <!-- Session 6: Cây có gốc mới nở cành xanh lá,... -->
+            <section id="section-banner" class="no-bottom no-top" data-bgcolor="#DBEDF7">
+                <div class="container">
+                    <div class="row align-items-center g-custom-x">
+                        <div class="col-lg-4 d-none d-lg-block d-xl-block text-center">
+                            <img class="relative img-fluid mt-60" src="/client/images/misc/3.png" alt="">
+                        </div>
+                        <div class="col-lg-8 col-md-12 text-center">
+                            <div class="p-sm-30">
+                                <h2 class="mb-3" style="line-height: 1.4;">
+									<span class="color-gradient">
+                                    Cây có gốc mới nở cành xanh lá,<br>
+                                    Nước có nguồn mới bể cả sông sâu.
+									</span>
+                                </h2>
+                                <p class="lead">Tạo tài khoản miễn phí và bắt đầu xây dựng cây gia phả của gia đình bạn.</p>
+                                <div class="spacer-half"></div>
+                                <a class="btn-main" href="#">Bắt đầu miễn phí</a>
+                                <p class="d-small mt20">*Có thể nâng cấp hoặc hủy bất cứ lúc nào</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session 7: Câu hỏi thường gặp -->
+            <section id="section-faq">
+                <div class="container">
+                    <div class="row">
+                        <div class="col text-center">
+                            <h5 class="s2">Bạn có thắc mắc?</h5>
+                            <h2>Câu hỏi thường gặp</h2>
+                            <div class="spacer-20"></div>
+                        </div>
+                    </div>
+                    <div class="row g-custom-x">
+                        <div class="col-md-6 wow fadeInUp">
+                            <div class="accordion secondary">
+                                <div class="accordion-section">
+                                    <div class="accordion-section-title" data-tab="#accordion-1">
+                                        Làm sao để bắt đầu xây dựng cây gia phả?
+                                    </div>
+                                    <div class="accordion-section-content" id="accordion-1">
+                                        <p>Bạn chỉ cần đăng ký tài khoản miễn phí, sau đó bắt đầu thêm thông tin về các thành viên trong gia đình. Hệ thống sẽ hướng dẫn bạn từng bước để tạo cây gia phả hoàn chỉnh.</p>
+                                    </div>
+                                    <div class="accordion-section-title" data-tab="#accordion-2">
+                                        Có thể thêm ảnh và tài liệu không?
+                                    </div>
+                                    <div class="accordion-section-content" id="accordion-2">
+                                        <p>Có, bạn có thể upload ảnh cá nhân, giấy tờ quan trọng và các tài liệu liên quan đến từng thành viên. Hệ thống hỗ trợ nhiều định dạng file và tự động tối ưu hóa dung lượng.</p>
+                                    </div>
+                                    <div class="accordion-section-title" data-tab="#accordion-3">
+                                        Làm sao để mời thành viên khác tham gia?
+                                    </div>
+                                    <div class="accordion-section-content" id="accordion-3">
+                                        <p>Bạn có thể gửi lời mời qua email hoặc chia sẻ link trực tiếp. Các thành viên được mời có thể xem và chỉnh sửa thông tin tùy theo quyền hạn bạn cấp cho họ.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 wow fadeInUp">
+                            <div class="accordion secondary">
+                                <div class="accordion-section">
+                                    <div class="accordion-section-title" data-tab="#accordion-b-4">
+                                        Dữ liệu có được bảo mật không?
+                                    </div>
+                                    <div class="accordion-section-content" id="accordion-b-4">
+                                        <p>Chúng tôi sử dụng mã hóa SSL và các biện pháp bảo mật tiên tiến để bảo vệ thông tin gia đình của bạn. Dữ liệu được lưu trữ an toàn và chỉ những người được ủy quyền mới có thể truy cập.</p>
+                                    </div>
+                                    <div class="accordion-section-title" data-tab="#accordion-b-5">
+                                        Có thể xuất cây gia phả ra file không?
+                                    </div>
+                                    <div class="accordion-section-content" id="accordion-b-5">
+                                        <p>Có, bạn có thể xuất cây gia phả dưới nhiều định dạng như PDF, Excel, hoặc hình ảnh. Điều này giúp bạn in ấn hoặc chia sẻ với các thành viên không sử dụng internet.</p>
+                                    </div>
+                                    <div class="accordion-section-title" data-tab="#accordion-b-6">
+                                        Có hỗ trợ tìm kiếm thành viên không?
+                                    </div>
+                                    <div class="accordion-section-content" id="accordion-b-6">
+                                        <p>Có, hệ thống cung cấp công cụ tìm kiếm mạnh mẽ giúp bạn nhanh chóng tìm thấy thành viên theo tên, năm sinh, địa chỉ hoặc các tiêu chí khác. Đặc biệt hữu ích với gia đình lớn.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+			<!--
+            <section class="no-top" aria-label="section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="owl-logo" class="logo-carousel owl-carousel owl-theme">
+                                <img src="/client/images/logo/1.png" class="img-fluid" alt="">
+                                <img src="/client/images/logo/2.png" class="img-fluid" alt="">
+                                <img src="/client/images/logo/3.png" class="img-fluid" alt="">
+                                <img src="/client/images/logo/4.png" class="img-fluid" alt="">
+                                <img src="/client/images/logo/5.png" class="img-fluid" alt="">
+                                <img src="/client/images/logo/6.png" class="img-fluid" alt="">
+                                <img src="/client/images/logo/7.png" class="img-fluid" alt="">
+                                <img src="/client/images/logo/8.png" class="img-fluid" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+			-->
+        </div>
+        <!-- content close -->
+        <a href="#" id="back-to-top"></a>
+        <!-- footer begin -->
+        <footer th:replace="common/footerLD :: footerLD"></footer>
+        <!-- footer close -->
+    </div>
+
+    <!-- Javascript Files -->
+    <script th:src="@{/client/js/plugins.js}"></script>
+    <script th:src="@{/client/js/designesia.js}"></script>
+</body>
+</html>

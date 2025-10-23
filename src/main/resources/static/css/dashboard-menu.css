@@ -1,0 +1,310 @@
+/* Critical CSS - Prevent FOUC */
+.nk-sidebar.is-dark .nk-menu-link {
+    background: transparent !important;
+    color: #b8c5d1 !important;
+    border-left: 3px solid transparent !important;
+}
+
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-link.active {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.25) 0%, rgba(46, 139, 87, 0.18) 100%) !important;
+    color: #ffffff !important;
+    border-left: 4px solid #2E8B57 !important;
+}
+
+/* Modern Admin Sidebar Menu - Scientific & Elegant Design */
+.nk-sidebar.is-dark {
+    background: linear-gradient(180deg, #1a1d29 0%, #161920 100%) !important;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Menu Items - Scientific Spacing & Typography */
+.nk-sidebar.is-dark .nk-menu-item {
+    margin: 2px 8px !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+.nk-sidebar.is-dark .nk-menu-link {
+    position: relative !important;
+    padding: 14px 16px !important;
+    color: #b8c5d1 !important;
+    font-weight: 500 !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 0.02em !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    border-left: 3px solid transparent !important;
+    background: transparent !important;
+}
+
+/* Default State - Inactive Menu Items */
+.nk-sidebar.is-dark .nk-menu-link:not(.active):not(:hover) {
+    background: transparent !important;
+    color: #b8c5d1 !important;
+    border-left: 3px solid transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* Hover Effect - Consistent with Active State */
+.nk-sidebar.is-dark .nk-menu-link:hover {
+    background: linear-gradient(135deg, 
+        rgba(46, 139, 87, 0.15) 0%, 
+        rgba(46, 139, 87, 0.10) 50%, 
+        rgba(46, 139, 87, 0.15) 100%) !important;
+    color: #ffffff !important;
+    transform: translateX(3px) scale(1.01) !important;
+    box-shadow: 
+        0 6px 20px rgba(46, 139, 87, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    border-left: 3px solid #2E8B57 !important;
+    font-weight: 500 !important;
+}
+
+/* Active State - Clear Visual Hierarchy */
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-link.active {
+    background: linear-gradient(135deg, 
+        rgba(46, 139, 87, 0.25) 0%, 
+        rgba(46, 139, 87, 0.18) 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 
+        0 6px 20px rgba(46, 139, 87, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    border-left: 4px solid #2E8B57 !important;
+    font-weight: 600 !important;
+    transform: translateX(2px) !important;
+}
+
+/* Active + Hover State - Enhanced Active */
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link:hover,
+.nk-sidebar.is-dark .nk-menu-link.active:hover {
+    background: linear-gradient(135deg, 
+        rgba(46, 139, 87, 0.35) 0%, 
+        rgba(46, 139, 87, 0.25) 100%) !important;
+    transform: translateX(4px) scale(1.02) !important;
+    box-shadow: 
+        0 8px 25px rgba(46, 139, 87, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    border-left: 4px solid #32CD32 !important;
+}
+
+/* Animated Left Border Indicator - Synchronized */
+.nk-sidebar.is-dark .nk-menu-link::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 0 !important;
+    background: linear-gradient(180deg, #2E8B57, #228B22) !important;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    z-index: 1 !important;
+}
+
+/* Border indicator for hover state */
+.nk-sidebar.is-dark .nk-menu-link:hover::before {
+    width: 3px !important;
+}
+
+/* Border indicator for active state */
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link::before,
+.nk-sidebar.is-dark .nk-menu-link.active::before {
+    width: 4px !important;
+}
+
+/* Border indicator for active + hover state */
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link:hover::before,
+.nk-sidebar.is-dark .nk-menu-link.active:hover::before {
+    width: 4px !important;
+    background: linear-gradient(180deg, #32CD32, #2E8B57) !important;
+}
+
+/* Menu Text Positioning - Synchronized Transitions */
+.nk-sidebar.is-dark .nk-menu-text {
+    position: relative !important;
+    z-index: 2 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Text movement for hover state */
+.nk-sidebar.is-dark .nk-menu-link:hover .nk-menu-text {
+    transform: translateX(2px) !important;
+}
+
+/* Text movement for active state */
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link .nk-menu-text,
+.nk-sidebar.is-dark .nk-menu-link.active .nk-menu-text {
+    transform: translateX(1px) !important;
+}
+
+/* Text movement for active + hover state */
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link:hover .nk-menu-text,
+.nk-sidebar.is-dark .nk-menu-link.active:hover .nk-menu-text {
+    transform: translateX(3px) !important;
+}
+
+/* Menu Headings - Scientific Typography */
+.nk-sidebar.is-dark .nk-menu-heading {
+    margin: 20px 12px 8px !important;
+    padding: 0 !important;
+}
+
+.nk-sidebar.is-dark .nk-menu-heading .overline-title {
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: #6c7b8a !important;
+    opacity: 0.9 !important;
+    position: relative !important;
+}
+
+.nk-sidebar.is-dark .nk-menu-heading .overline-title::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: -4px !important;
+    left: 0 !important;
+    width: 30px !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, #2E8B57, transparent) !important;
+    border-radius: 1px !important;
+}
+
+/* Sidebar Brand Logo Enhancement */
+.nk-sidebar.is-dark .nk-sidebar-brand .logo-link {
+    transition: all 0.3s ease !important;
+    border-radius: 8px !important;
+    padding: 8px !important;
+}
+
+.nk-sidebar.is-dark .nk-sidebar-brand .logo-link:hover {
+    background: rgba(46, 139, 87, 0.1) !important;
+    transform: scale(1.05) !important;
+}
+
+/* Smooth Scrollbar Styling */
+.nk-sidebar.is-dark .nk-sidebar-menu[data-simplebar] {
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(46, 139, 87, 0.3) transparent !important;
+}
+
+.nk-sidebar.is-dark .nk-sidebar-menu[data-simplebar]::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+.nk-sidebar.is-dark .nk-sidebar-menu[data-simplebar]::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+.nk-sidebar.is-dark .nk-sidebar-menu[data-simplebar]::-webkit-scrollbar-thumb {
+    background: rgba(46, 139, 87, 0.3) !important;
+    border-radius: 3px !important;
+}
+
+.nk-sidebar.is-dark .nk-sidebar-menu[data-simplebar]::-webkit-scrollbar-thumb:hover {
+    background: rgba(46, 139, 87, 0.5) !important;
+}
+
+/* Focus States for Accessibility */
+.nk-sidebar.is-dark .nk-menu-link:focus {
+    outline: 2px solid rgba(46, 139, 87, 0.6) !important;
+    outline-offset: 2px !important;
+}
+
+/* Reduced Motion Support - Synchronized */
+@media (prefers-reduced-motion: reduce) {
+    .nk-sidebar.is-dark .nk-menu-link,
+    .nk-sidebar.is-dark .nk-menu-link::before,
+    .nk-sidebar.is-dark .nk-menu-text {
+        transition: none !important;
+    }
+    
+    .nk-sidebar.is-dark .nk-menu-link:hover,
+    .nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link,
+    .nk-sidebar.is-dark .nk-menu-link.active {
+        transform: none !important;
+    }
+    
+    .nk-sidebar.is-dark .nk-menu-link:hover .nk-menu-text,
+    .nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link .nk-menu-text,
+    .nk-sidebar.is-dark .nk-menu-link.active .nk-menu-text {
+        transform: none !important;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: more) {
+    .nk-sidebar.is-dark .nk-menu-link:hover,
+    .nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link {
+        border: 2px solid #2E8B57 !important;
+        background: rgba(46, 139, 87, 0.3) !important;
+    }
+}
+
+/* State Normalization - keep colors consistent on click/active/current */
+.nk-sidebar.is-dark .nk-menu-item > .nk-menu-link:active,
+.nk-sidebar.is-dark .nk-menu-link[aria-current="page"],
+.nk-sidebar.is-dark .nk-menu-item.current > .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link,
+.nk-sidebar.is-dark .nk-menu-link.active {
+    background: linear-gradient(135deg,
+        rgba(46, 139, 87, 0.25) 0%,
+        rgba(46, 139, 87, 0.18) 100%) !important;
+    color: #ffffff !important;
+    border-left: 4px solid #2E8B57 !important;
+    box-shadow: 0 6px 20px rgba(46, 139, 87, 0.2), inset 0 1px 0 rgba(255,255,255,0.15) !important;
+}
+
+/* Ensure hover over active stays in the same palette */
+.nk-sidebar.is-dark .nk-menu-item.active > .nk-menu-link:hover,
+.nk-sidebar.is-dark .nk-menu-link.active:hover,
+.nk-sidebar.is-dark .nk-menu-link[aria-current="page"]:hover {
+    background: linear-gradient(135deg,
+        rgba(46, 139, 87, 0.35) 0%,
+        rgba(46, 139, 87, 0.25) 100%) !important;
+    border-left-color: #32CD32 !important;
+}
+
+/* Remove any theme default backgrounds that conflict */
+.nk-sidebar.is-dark .nk-menu-item > .nk-menu-link {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Dark Mode Optimization */
+@media (prefers-color-scheme: dark) {
+    .nk-sidebar.is-dark {
+        background: linear-gradient(180deg, #0f1419 0%, #0a0d11 100%) !important;
+    }
+}
+
+/* Performance Optimization */
+.nk-sidebar.is-dark .nk-menu-link {
+    will-change: transform, background-color, box-shadow !important;
+}
+
+/* Subtle Animation on Page Load */
+@keyframes menuSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.nk-sidebar.is-dark .nk-menu-item {
+    animation: menuSlideIn 0.4s ease-out forwards !important;
+}
+
+.nk-sidebar.is-dark .nk-menu-item:nth-child(1) { animation-delay: 0.1s !important; }
+.nk-sidebar.is-dark .nk-menu-item:nth-child(2) { animation-delay: 0.15s !important; }
+.nk-sidebar.is-dark .nk-menu-item:nth-child(3) { animation-delay: 0.2s !important; }
+.nk-sidebar.is-dark .nk-menu-item:nth-child(4) { animation-delay: 0.25s !important; }
+.nk-sidebar.is-dark .nk-menu-item:nth-child(5) { animation-delay: 0.3s !important; }

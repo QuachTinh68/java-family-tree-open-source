@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vn" xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+
+<!-- Main Head -->
+<head th:replace="fragments :: page_head(${pageTitle}, 'none')"></head>
+<!-- End Head -->
+
+<!-- Dashboard Menu Styles - Load Early to Prevent FOUC -->
+<link th:href="@{/css/dashboard-menu.css}" rel="stylesheet" type="text/css">
+
+<!-- News Management Page Styles -->
+<link th:href="@{/css/news-management.css}" rel="stylesheet" type="text/css">
+
+<!-- Enhanced Modern Styles for 4030 Page -->
+<link th:href="@{/css/4030-enhanced.css}" rel="stylesheet" type="text/css">
+
+<body class="nk-body bg-lighter npc-general has-sidebar news-page-theme">
+	<div class="nk-app-root">
+		<!-- main @s -->
+		<div class="nk-main ">
+			<!-- sidebar @s -->
+			<div th:replace="common/header :: menu"></div>
+			<!-- sidebar @e -->
+			<!-- wrap @s -->
+			<div class="nk-wrap ">
+				<!-- main header @s -->
+				<div th:replace="common/header :: header-top"></div>
+				<!-- main header @e -->
+				<!-- content @s -->
+				<div class="nk-content ">
+					<div class="container-fluid">
+						<div class="nk-content-inner">
+							<div class="nk-content-body">
+								<div class="components-preview wide-md mx-auto">
+									<div class="nk-block-head nk-block-head-sm">
+										<div class="nk-block-head-content">
+											<div class="card card-bordered card-preview card-enhanced">
+												<div class="card-inner card-header-green">
+													<div class="row gy-4">
+														<div class="col-xxl-12">
+															<h3 class="nk-block-title page-title">
+																<i class="icon ni ni-edit me-2"></i>[[${pageTitle}]]
+															</h3>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!-- .nk-block-head -->
+									<div class="nk-block nk-block-lg">
+										<div class="card card-bordered card-preview card-enhanced">
+											<div class="card-inner">
+												<div class="card-head">
+													<h5 class="card-title">
+														<i class="icon ni ni-document me-2"></i>Thông tin chi tiết
+													</h5>
+												</div>
+												<form th:action="@{/admin/4030/save}" method="post"
+													enctype="multipart/form-data" th:object="${news}" class="form-validate is-alter">
+													<input type="hidden" th:field="*{id}" />
+													<input type="hidden" th:field="*{token}" />
+													<div class="row g-4">
+														<div class="col-lg-6">
+															<div class="form-group form-group-enhanced">
+																<label class="form-label form-label-green">
+																	<i class="icon ni ni-calendar me-2"></i>Ngày bắt đầu sự kiện
+																</label>
+																<div class="form-control-wrap">
+																	<div class="form-icon form-icon-left">
+																		<em class="icon ni ni-calendar"></em>
+																	</div>
+																	<input type="text" class="form-control date-picker form-control-green"
+																		th:field="*{startDate}" data-date-format="yyyy-mm-dd"
+																		placeholder="Chọn ngày bắt đầu" required>
+																	<div class="form-note">Tin tức sẽ hiển thị từ ngày này</div>
+																</div>
+															</div>
+														</div>
+														<div class="col-lg-6">
+															<div class="form-group form-group-enhanced">
+																<label class="form-label form-label-green">
+																	<i class="icon ni ni-calendar me-2"></i>Ngày kết thúc sự kiện
+																</label>
+																<div class="form-control-wrap">
+																	<div class="form-icon form-icon-left">
+																		<em class="icon ni ni-calendar"></em>
+																	</div>
+																	<input type="text" class="form-control date-picker form-control-green"
+																		th:field="*{endDate}" data-date-format="yyyy-mm-dd"
+																		placeholder="Chọn ngày kết thúc" required>
+																	<div class="form-note">Tin tức sẽ ẩn sau ngày này</div>
+																</div>
+															</div>
+														</div>
+														<div class="col-lg-12">
+															<div class="form-group form-group-enhanced">
+																<label class="form-label form-label-green" for="title">
+																	<i class="icon ni ni-edit me-2"></i>Tiêu đề
+																</label>
+																<div class="form-control-wrap">
+																	<textarea class="form-control form-control-green"
+																		th:field="*{title}" rows="3" placeholder="Nhập tiêu đề tin tức" required></textarea>
+																	<div class="form-note">Tiêu đề sẽ hiển thị trên trang chủ và danh sách tin tức</div>
+																</div>
+															</div>
+															<div class="form-group form-group-enhanced">
+																<label class="form-label form-label-green" for="content">
+																	<i class="icon ni ni-document me-2"></i>Nội dung chi tiết
+																</label>
+																<div class="form-control-wrap">
+																	<textarea class="summernote" th:field="*{content}" rows="8" placeholder="Nhập nội dung chi tiết của tin tức..."></textarea>
+																	<div class="form-note">Sử dụng trình soạn thảo để tạo nội dung phong phú với hình ảnh và định dạng</div>
+																</div>
+															</div>
+														</div>
+														<div class="col-lg-12">
+															<div class="form-group form-group-enhanced">
+																<div class="custom-control-group-compact">
+																	<input type="checkbox" class="custom-control-input" th:field="*{enabled}" id="enabled">
+																	<label class="custom-control-label" for="enabled">
+																		<i class="icon ni ni-check-circle me-1"></i>Kích hoạt tin tức
+																	</label>
+																	<div class="form-note-compact">Tin tức sẽ được hiển thị công khai khi được kích hoạt</div>
+																</div>
+															</div>
+														</div>
+														<div class="col-12">
+															<div class="form-group mt-4 text-center">
+																<div class="btn-group-enhanced">
+																	<button type="submit" class="btn btn-lg btn-primary-green">
+																		<i class="icon ni ni-save me-2"></i>Lưu tin tức
+																	</button>
+																	<a href="javascript:history.back()" class="btn btn-lg btn-outline-green">
+																		<i class="icon ni ni-arrow-left me-2"></i>Quay lại
+																	</a>
+																</div>
+															</div>
+														</div>
+													</div>
+												</form>
+											</div>
+										</div>
+										<!-- .card-preview -->
+									</div>
+									<!-- .nk-block -->
+								</div>
+								<!-- .components-preview -->
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- content @e -->
+			</div>
+			<!-- wrap @e -->
+			
+		</div>
+		<!-- main @e -->
+	</div>
+	<!-- app-root @e -->
+	<!-- JavaScript -->
+	<script th:src="@{/js/bundle.js?ver=3.2.0}"></script>
+	<script th:src="@{/js/scripts.js?ver=3.2.0}"></script>
+	<script th:src="@{/js/commom-form.js}"></script>
+	
+	<script th:src="@{/js/libs/editors/summernote.js}"></script>
+	
+	<script type="text/javascript">
+		contextPath = "[[@{/}]]";
+		moduleURL = "[[@{/admin/4030}]]";
+		
+		// Initialize Summernote editor
+		$('.summernote').summernote({
+			minHeight: 200,
+			toolbar: [
+				['style', ['style']],
+				['font', ['bold', 'underline', 'clear']],
+				['fontname', ['fontname']],
+				['color', ['color']],
+				['para', ['ul', 'ol', 'paragraph']],
+				['table', ['table']],
+				['insert', ['link', 'picture', 'video']],
+				['view', ['fullscreen', 'codeview', 'help']]
+			],
+			callbacks: {
+				onInit: function() {
+					// Add custom styling to summernote
+					$('.note-editor').addClass('news-page-theme');
+				}
+			}
+		});
+		
+		// Initialize date picker
+		$('.date-picker').datepicker({
+			format: 'yyyy-mm-dd',
+			autoclose: true,
+			todayHighlight: true
+		});
+		
+		// Initialize custom checkbox styling
+		$('.custom-control-input').each(function() {
+			$(this).on('change', function() {
+				var $label = $(this).next('.custom-control-label');
+				if ($(this).is(':checked')) {
+					$label.addClass('checked');
+				} else {
+					$label.removeClass('checked');
+				}
+			});
+		});
+		
+		// Form validation
+		$('form').on('submit', function(e) {
+			var isValid = true;
+			
+			// Check required fields
+			$(this).find('[required]').each(function() {
+				if (!$(this).val()) {
+					$(this).addClass('form-error');
+					isValid = false;
+				} else {
+					$(this).removeClass('form-error').addClass('form-success');
+				}
+			});
+			
+			if (!isValid) {
+				e.preventDefault();
+				alert('Vui lòng điền đầy đủ thông tin bắt buộc!');
+			}
+		});
+		
+		// Add loading state to form
+		$('form').on('submit', function() {
+			$(this).addClass('form-loading');
+		});
+	</script>
+
+</body>
+
+</html>
